@@ -1,7 +1,7 @@
 {
   "name": "Character_Vergil",
-  "version_number": "1.4.1",
+  "version_number": "1.5.0",
   "website_url": "https://github.com/heavens-mods",
-  "description": "Play as Vergil from Devil May Cry with dynamic coat physics, English combat voice lines with optional styled subtitles, and authentic attack, jump, and hit grunts.",
+  "description": "Play as Vergil from Devil May Cry 5 in Project Eclipse: Vergil portrait and localized fighter name on the fight HUD, English combat quotes with subtitles, authentic grunts, dynamic coat physics.",
   "dependencies": []
 }

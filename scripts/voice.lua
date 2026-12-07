@@ -387,7 +387,7 @@ local function emit_clip(pool, pool_key, priority, frame, use_real_clock)
     if priority == PRIO_CRIT and frame then
         last_crit_frame = frame
     end
-    subtitles.show(pool_key, last_picked[pool_key])
+    subtitles.show(pool_key, last_picked[pool_key], frame)
     return true
 end
 
@@ -450,6 +450,7 @@ sf2.battles.register {
 
                 on_round_begin = function()
                     stop_active_sound()
+                    subtitles.close()
                     round_counter = round_counter + 1
                     round_active = active_fight ~= nil
                     round_result_spoken = false
@@ -459,6 +460,12 @@ sf2.battles.register {
                     last_atk_grunt_frame = -1000
                     last_jmp_grunt_frame = -1000
                     last_hit_grunt_frame = -1000
+                end,
+
+                on_tick = function(_, _, event)
+                    if event and event.frame then
+                        subtitles.on_tick(event.frame)
+                    end
                 end,
 
                 on_animation_start = function(_, _, event)

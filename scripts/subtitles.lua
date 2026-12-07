@@ -62,23 +62,30 @@ local phrases = {
     },
 }
 
-local FADE_IN = 0.22
-local FADE_OUT = 0.45
+-- One view per fight, opened on the first phrase and reused: the same static
+-- HUD pattern the game's own mods use (background on a container root, text
+-- changed with sf2.ui.update). Nothing animates at open time - the line is
+-- simply there - and on_tick hides it when its hold time runs out. The
+-- combat clock ticks 60 frames per active second and stands still during
+-- pauses and round transitions, matching how the phrases themselves play.
+local view = nil
+local hide_at_frame = nil
+local logged_active = false
 
-local current_view = nil
-
-local function close()
-    if current_view then
-        if sf2.ui.is_open(current_view) then
-            sf2.ui.close(current_view)
-        end
-        current_view = nil
-    end
+local function is_open()
+    return view ~= nil and sf2.ui.is_open(view)
 end
 
--- Show the subtitle for pool `pool_key`, clip `index` (1-based), in the order
--- the pools load. Called only after the phrase actually started playing.
-local function show(pool_key, index)
+local function close()
+    if is_open() then
+        sf2.ui.close(view)
+    end
+    view = nil
+    hide_at_frame = nil
+end
+
+-- Show the subtitle for pool `pool_key`, clip `index`, at combat `frame`.
+local function show(pool_key, index, frame)
     if not sf2.settings.get(enabled) then
         return
     end
@@ -88,27 +95,47 @@ local function show(pool_key, index)
         return
     end
 
-    close()
+    if not is_open() then
+        view = sf2.ui.open {
+            id = "vergil_subtitle",
+            mount = "hud",
+            placement = { anchor = "top", x = 0, y = 540 },
+            root = {
+                kind = "column",
+                width = 680,
+                height = 56,
+                style = { background_color = "#191E28CC" },
+                children = {
+                    { id = "line", kind = "text", width = 680, height = 56,
+                      text = entry.text,
+                      style = { font_size = 25, text_align = "center",
+                                text_color = "#EBE1CD" } },
+                },
+            },
+        }
+        if not logged_active then
+            logged_active = true
+            sf2.log.info("Vergil subtitles active")
+        end
+    else
+        sf2.ui.update(view, "line", { text = entry.text, visible = true })
+    end
 
-    local view = sf2.ui.open {
-        id = "vergil_subtitle",
-        mount = "hud",
-        placement = { anchor = "bottom", y = -72 },
-        root = { kind = "stack", width = 680, height = 56, children = {
-            { id = "line", kind = "text", width = 680, height = 56,
-              text = entry.text, alpha = 0, y = -10,
-              style = { font_size = 25, text_align = "center",
-                        text_color = "#EBE1CD", background_color = "#191E28CC" } },
-        } },
-    }
-    current_view = view
+    hide_at_frame = (frame or 0) + math.ceil(entry.hold * 60)
+end
 
-    sf2.ui.tween(view, "line", { alpha = 1, y = 0 }, FADE_IN, { ease = "out" })
-    sf2.ui.tween(view, "line", { alpha = 0 }, FADE_OUT,
-        { delay = entry.hold - FADE_OUT, ease = "in" })
+-- Called from the behavior's on_tick with the current combat frame.
+local function on_tick(frame)
+    if hide_at_frame and is_open() then
+        if (frame or 0) >= hide_at_frame then
+            sf2.ui.update(view, "line", { visible = false })
+            hide_at_frame = nil
+        end
+    end
 end
 
 return {
     show = show,
+    on_tick = on_tick,
     close = close,
 }

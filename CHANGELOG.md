@@ -1,3 +1,10 @@
+## 1.5.0
+
+- Vergil's portrait now sits on the fight HUD: the built-in hero portrait is swapped for a round Vergil portrait cut to the original's own 1024px profile, so it lands in the round slot at the same size. Applies everywhere the hero portrait is drawn; disable the mod to restore it.
+- New round **Vergil** button in the dojo: pick Vergil and the fight HUD and versus screen call you Vergil, localized in all 12 built-in Eclipse languages; pick Shadow to go back.
+- Rebuilt combat subtitles so they actually show in fights: the band is now a plain static HUD view of the kind the game's own mods use (background on the container root, text swapped with ui.update), appearing at once instead of relying on alpha tweens that never rendered in combat, and hiding on the combat clock in on_tick. On-screen time still follows each phrase's audio length.
+- README: hero portrait and fighter-name walkthrough.
+
 ## 1.4.1
 
 - Fixed combat subtitles never appearing: the ink band's background was set on the text widget, which the UI engine rejects ("Use a container for a text or image background"), aborting the subtitle callback on every phrase. The band is now a proper stack container that carries both the background and the text, and the fade tweens that container so band and line appear and vanish as one unit.
