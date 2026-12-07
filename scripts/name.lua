@@ -13,8 +13,8 @@ local sf2 = require("sf2")
 local names = {
     eng = "VERGIL", ger = "VERGIL", ita = "VERGIL", fra = "VERGIL",
     por = "VERGIL", spa = "VERGIL", tur = "VERGİL",
-    rus = "ВЕРГИЛ",
-    chn = "维吉尔", chn_tr = "維吉爾", jpn = "VERGIL", kor = "버질",
+    rus = "ВЕРГИЛИЙ",
+    chn = "维吉尔", chn_tr = "維吉爾", jpn = "バージル", kor = "버질",
 }
 
 for _, language in ipairs({ "eng", "ger", "ita", "fra", "por", "spa",

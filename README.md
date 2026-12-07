@@ -10,7 +10,7 @@ Play as **Vergil** (*Devil May Cry 5*) in Project Eclipse: his portrait on the f
 
 ## Install
 
-Open **Mods → Install ZIP**, select `kpyr-vergil-1.7.2.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
+Open **Mods → Install ZIP**, select `kpyr-vergil-1.8.0.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
 
 ## Fight portrait & name
 

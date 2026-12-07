@@ -1,3 +1,8 @@
+## 1.8.0
+
+- Every translated line is rewritten for the fight it appears in: Vergil duels one opponent, so all 29 lines now address a single foe (singular you-forms throughout) and read as combat trash-talk, not bookish prose. The famous lines follow the fandom renderings - the Russian reads «Покажи мне свою мотивацию», the Simplified Chinese uses the official 干劲 phrasing (让我看看你的干劲 / 这下我有点干劲了 / 中大奖啰 / 安息吧), the Japanese keeps モチベーション and もっと力が欲しい.
+- The Russian name is corrected to **Вергилий** (the Russian Devil May Cry wiki's form), and the Japanese to **バージル**, matching the mod's own Japanese localization; the name patch had drifted from both.
+
 ## 1.7.2
 
 - Fixed the mod dying on the game's 1.2 update: the mod loader now runs scripts in the Luau sandbox, where pcall does not exist, and the name patch's pcall wrapper aborted the whole entrypoint - taking the model, the name and the portrait down together. The patch now lists the game's twelve languages directly (each carries both name keys), with no pcall anywhere.
