@@ -1,3 +1,7 @@
+## 1.4.1
+
+- Fixed combat subtitles never appearing: the ink band's background was set on the text widget, which the UI engine rejects ("Use a container for a text or image background"), aborting the subtitle callback on every phrase. The band is now a proper stack container that carries both the background and the text, and the fade tweens that container so band and line appear and vanish as one unit.
+
 ## 1.4.0
 
 - Added **Vergil subtitles**: every spoken phrase now shows as a styled in-fight subtitle (parchment text on a translucent ink band) that fades in and out, staying on screen in proportion to the length of the line. All 29 quote lines transcribed from the source material, including combo taunts, victory and defeat lines. Turn it off with the new **Vergil subtitles** setting.
