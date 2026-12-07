@@ -1,3 +1,9 @@
+## 1.7.0
+
+- Subtitles now follow the game's language: all 29 spoken lines are translated into German, Italian, French, Portuguese, Spanish, Turkish, Russian, both Chinese variants, Japanese and Korean (plus Romanian), so English subtitles appear only when playing in English. The ink band measures the translated line - counting characters, not bytes, so Cyrillic and CJK bands fit their words too.
+- The katana now truly extends past the portrait: the blade's own artwork continues from the photo through the round frame to the far edge of the sprite at full width, with only the final point generated - a long, proportionate katana reach instead of the small tip stub of 1.6.0.
+- Scrubbed the last text remnants (letter shadows) from the portrait's top area, and added the missing Traditional Chinese localization file.
+
 ## 1.6.0
 
 - The fighter is now called **Vergil** instead of Shadow, everywhere the game names the player: versus screen, fight results and story lines. Patched through the game's own text in all 12 built-in languages (`VERGIL`, `ВЕРГИЛ`, `维吉尔`, `維吉爾`, `버질`, `VERGİL`), so the name follows the player's language; disabling the mod restores Shadow.

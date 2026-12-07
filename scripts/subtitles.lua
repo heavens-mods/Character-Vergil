@@ -12,55 +12,66 @@ local enabled = sf2.settings.toggle {
 -- each clip's own audio length plus a moment to read, so short quips flash
 -- briefly and long boasts linger. Grunt pools have no entry, so exertions,
 -- breaths and hits never subtitle.
+--
+-- The line itself lives in localizations/<language>.toml under the given key,
+-- so the subtitle follows the game's language: Russian players read Russian,
+-- Japanese players read Japanese, and English only when playing in English.
 local phrases = {
     crit = {
-        { text = "Scum.",               hold = 1.5 },
-        { text = "Be gone.",            hold = 1.5 },
-        { text = "Too slow.",           hold = 1.3 },
-        { text = "Time to die.",        hold = 1.6 },
-        { text = "Don't get so cocky.", hold = 1.9 },
-        { text = "You trash.",          hold = 1.6 },
+        { key = "subtitle.crit.1", hold = 1.5 },
+        { key = "subtitle.crit.2", hold = 1.5 },
+        { key = "subtitle.crit.3", hold = 1.3 },
+        { key = "subtitle.crit.4", hold = 1.6 },
+        { key = "subtitle.crit.5", hold = 1.9 },
+        { key = "subtitle.crit.6", hold = 1.6 },
     },
     combo_5 = {
-        { text = "Too easy.",           hold = 1.5 },
-        { text = "You're going down.",  hold = 1.9 },
+        { key = "subtitle.combo_5.1", hold = 1.5 },
+        { key = "subtitle.combo_5.2", hold = 1.9 },
     },
     combo_6 = {
-        { text = "Are you even trying?", hold = 1.8 },
-        { text = "Kneel before me.",     hold = 2.2 },
+        { key = "subtitle.combo_6.1", hold = 1.8 },
+        { key = "subtitle.combo_6.2", hold = 2.2 },
     },
     combo_7 = {
-        { text = "Show me your motivation.", hold = 3.4 },
-        { text = "I'm motivated.",           hold = 3.1 },
+        { key = "subtitle.combo_7.1", hold = 3.4 },
+        { key = "subtitle.combo_7.2", hold = 3.1 },
     },
     combo_8 = {
-        { text = "Now I'm a little motivated.", hold = 2.7 },
-        { text = "No one will stand in my way.", hold = 2.3 },
+        { key = "subtitle.combo_8.1", hold = 2.7 },
+        { key = "subtitle.combo_8.2", hold = 2.3 },
     },
     combo_9 = {
-        { text = "My power shall be absolute.",     hold = 3.8 },
-        { text = "I will not allow you to triumph.", hold = 3.4 },
+        { key = "subtitle.combo_9.1", hold = 3.8 },
+        { key = "subtitle.combo_9.2", hold = 3.4 },
     },
     combo_10 = {
-        { text = "Jackpot.",         hold = 1.8 },
-        { text = "I need more power.", hold = 2.4 },
-        { text = "Lights out.",      hold = 1.9 },
+        { key = "subtitle.combo_10.1", hold = 1.8 },
+        { key = "subtitle.combo_10.2", hold = 2.4 },
+        { key = "subtitle.combo_10.3", hold = 1.9 },
     },
     win = {
-        { text = "Might controls everything.",                hold = 4.2 },
-        { text = "Rest in peace.",                            hold = 2.0 },
-        { text = "You dared to challenge a son of Sparda.",   hold = 2.9 },
-        { text = "This barely even counts as a warm-up.",     hold = 3.9 },
-        { text = "This shall be your grave.",                 hold = 2.8 },
+        { key = "subtitle.win.1", hold = 4.2 },
+        { key = "subtitle.win.2", hold = 2.0 },
+        { key = "subtitle.win.3", hold = 2.9 },
+        { key = "subtitle.win.4", hold = 3.9 },
+        { key = "subtitle.win.5", hold = 2.8 },
     },
     lose = {
-        { text = "Impossible.",             hold = 1.5 },
-        { text = "I won't fall again.",     hold = 2.1 },
-        { text = "Is this the end?",        hold = 2.4 },
-        { text = "Not yet.",                hold = 1.4 },
-        { text = "What form of power is this?", hold = 3.0 },
+        { key = "subtitle.lose.1", hold = 1.5 },
+        { key = "subtitle.lose.2", hold = 2.1 },
+        { key = "subtitle.lose.3", hold = 2.4 },
+        { key = "subtitle.lose.4", hold = 1.4 },
+        { key = "subtitle.lose.5", hold = 3.0 },
     },
 }
+
+-- Resolve every key to its text handle once, while the mod loads.
+for _, pool in pairs(phrases) do
+    for _, entry in ipairs(pool) do
+        entry.text = sf2.text.get(entry.key)
+    end
+end
 
 -- The ink band behind the line, a sprite with soft alpha-faded ends, so the
 -- background fades out at its edges instead of ending in a hard rectangle.
@@ -68,8 +79,8 @@ local band = sf2.assets.sprite("sprites/vergil_subtitle_band")
 
 -- Approximate the width the line takes at font size 25, so the band fits the
 -- words: narrow and wide letters are weighted, padding is added, and the
--- result stays within the sprite's reach. The UI cannot resize an open view,
--- so a line of a different width is shown by opening the view again.
+-- result stays within the sprite's reach. Walks UTF-8 by its byte lead so
+-- Cyrillic lines and CJK lines measure in characters, not bytes.
 local char_w = {
     [" "] = 7, ["."] = 6, [","] = 6, ["'"] = 4, ["!"] = 5, ["?"] = 6,
     ["-"] = 8, [":"] = 6, [";"] = 6,
@@ -81,11 +92,26 @@ local char_w = {
 
 local function line_width(text)
     local w = 64
-    for i = 1, #text do
-        local c = text:sub(i, i)
-        local cw = char_w[c]
-        if not cw then
-            cw = (c:lower() == c) and 11 or 14
+    local i, n = 1, #text
+    while i <= n do
+        local b = text:byte(i)
+        local cw
+        if b < 0x80 then
+            local c = text:sub(i, i)
+            cw = char_w[c]
+            if not cw then
+                cw = (c:lower() == c) and 11 or 14
+            end
+            i = i + 1
+        elseif b < 0xE0 then
+            cw = 12      -- Cyrillic, Greek, extended Latin
+            i = i + 2
+        elseif b < 0xF0 then
+            cw = 25      -- CJK ideographs
+            i = i + 3
+        else
+            cw = 25
+            i = i + 4
         end
         w = w + cw
     end
@@ -129,7 +155,12 @@ local function show(pool_key, index, frame)
         return
     end
 
-    local width = line_width(entry.text)
+    local line = sf2.text.read(entry.text)
+    if not line or line == "" then
+        return
+    end
+
+    local width = line_width(line)
 
     if not is_open() or view_width ~= width then
         if is_open() then
@@ -147,7 +178,7 @@ local function show(pool_key, index, frame)
                 children = {
                     { id = "art", kind = "image", width = width, height = 56, sprite = band },
                     { id = "line", kind = "text", width = width, height = 56,
-                      text = entry.text,
+                      text = line,
                       style = { font_size = 25, text_align = "center",
                                 text_color = "#EBE1CD" } },
                 },
@@ -159,7 +190,7 @@ local function show(pool_key, index, frame)
             sf2.log.info("Vergil subtitles active")
         end
     else
-        sf2.ui.update(view, "line", { text = entry.text })
+        sf2.ui.update(view, "line", { text = line })
         sf2.ui.update(view, "band", { visible = true })
     end
 
