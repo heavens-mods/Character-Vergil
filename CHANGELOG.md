@@ -1,3 +1,7 @@
+## 1.7.2
+
+- Fixed the mod dying on the game's 1.2 update: the mod loader now runs scripts in the Luau sandbox, where pcall does not exist, and the name patch's pcall wrapper aborted the whole entrypoint - taking the model, the name and the portrait down together. The patch now lists the game's twelve languages directly (each carries both name keys), with no pcall anywhere.
+
 ## 1.7.1
 
 - The fight-HUD portrait is replaced with the finished Vergil disc art: the black-circle piece with the Yamato sweeping long past the round frame, fitted whole into the sprite so the full blade, tip included, reaches toward the far edge of the portrait.
