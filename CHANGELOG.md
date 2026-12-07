@@ -1,0 +1,25 @@
+## 1.4.0
+
+- Added **Vergil subtitles**: every spoken phrase now shows as a styled in-fight subtitle (parchment text on a translucent ink band) that fades in and out, staying on screen in proportion to the length of the line. All 29 quote lines transcribed from the source material, including combo taunts, victory and defeat lines. Turn it off with the new **Vergil subtitles** setting.
+- Voice, subtitles and grunts now attach to every offline fight the game allows, instead of a fixed mode list: bosses, duels, Underworld, ascension, periodic events, and other mods' fights such as the Eclipse Training Room all get Vergil's voice.
+- Each fight logs `Vergil combat voice active for fight <id>` to the game log, making it easy to confirm the voice is running in a given mode.
+
+## 1.3.0
+
+- Renamed to `character.vergil` release identity (replaces the `local.vergil` development builds).
+- Added authentic attack, jump and hit grunts: 16 sword-swing exhales, jump breaths, hit grunts and a KO cry, played only on your fighter with a cooldown system.
+- Added **Vergil attack & hit grunts** setting: **On (Vergil only)** (default), **Replace all male grunts** (swaps the built-in male attack, jump, hit and KO sounds everywhere, including Dojo and Local Versus), or **Off**.
+
+## 1.2.0
+
+- Re-mastered all voice lines ~2.2x louder (vocal compression, presence, limiter).
+- Added the **Vergil voice volume** setting (50–200%).
+- Expanded the quote pool to 29 lines with two or three variants per combo tier.
+
+## 1.1.0
+
+- Added the English combat voice system: random quotes on critical hits (6), combo tiers 5-10, victory (5) and defeat (5), with a single voice channel and no immediate repeats.
+
+## 1.0.0
+
+- Initial release. Vergil replaces Shadow's silhouette: swept-back hair, athletic Son of Sparda build, raised collar, calf-length split coat tails on native `<Dynamic>` spring bones, gloved fists and buckled boots.
