@@ -1,7 +1,7 @@
 {
   "name": "Character_Vergil",
-  "version_number": "1.5.0",
+  "version_number": "1.5.1",
   "website_url": "https://github.com/heavens-mods",
-  "description": "Play as Vergil from Devil May Cry 5 in Project Eclipse: Vergil portrait and localized fighter name on the fight HUD, English combat quotes with subtitles, authentic grunts, dynamic coat physics.",
+  "description": "Play as Vergil from Devil May Cry 5 in Project Eclipse: Vergil portrait on the fight HUD, English combat quotes with subtitles, authentic grunts, dynamic coat physics.",
   "dependencies": []
 }

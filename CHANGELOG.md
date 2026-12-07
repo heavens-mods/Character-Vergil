@@ -1,3 +1,9 @@
+## 1.5.1
+
+- Fixed fights failing to start: the portrait sprite descriptor used unbracketed pivot values, which the sprite parser rejected ("Expected numeric array"), crashing the avatar picker build and blocking entry into any fight. Arrays are now written as the parser expects.
+- Removed the avatar picker's dojo button and its art - no extra icon in the dojo.
+- The fight-HUD portrait now shows the whole photo inside the round mask instead of a zoomed crop.
+
 ## 1.5.0
 
 - Vergil's portrait now sits on the fight HUD: the built-in hero portrait is swapped for a round Vergil portrait cut to the original's own 1024px profile, so it lands in the round slot at the same size. Applies everywhere the hero portrait is drawn; disable the mod to restore it.

@@ -1,6 +1,6 @@
 # Vergil
 
-Play as **Vergil** (*Devil May Cry 5*) in Project Eclipse: his portrait and localized name on the fight HUD, swept-back hair, athletic Son of Sparda silhouette with dynamic split coat tails, English combat quotes with optional styled subtitles, and authentic attack, jump, and hit grunts.
+Play as **Vergil** (*Devil May Cry 5*) in Project Eclipse: his portrait on the fight HUD, swept-back hair, athletic Son of Sparda silhouette with dynamic split coat tails, English combat quotes with optional styled subtitles, and authentic attack, jump, and hit grunts.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-portrait.jpg" width="380" alt="Vergil with the Yamato, from Devil May Cry 5">
@@ -10,17 +10,11 @@ Play as **Vergil** (*Devil May Cry 5*) in Project Eclipse: his portrait and loca
 
 ## Install
 
-Open **Mods → Install ZIP**, select `kpyr-vergil-1.5.0.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
+Open **Mods → Install ZIP**, select `kpyr-vergil-1.5.1.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
 
-## Portrait & fighter name
+## Fight portrait
 
-The round portrait on the fight HUD is Vergil's from the moment the mod is on: it swaps the built-in hero portrait at the original size, everywhere that portrait is drawn.
-
-The fighter's **name** is yours to pick, localized in all 12 built-in Eclipse languages:
-
-1. In the **Dojo**, open the side menu and press the round **Vergil** button.
-2. Pick **Vergil** — the fight HUD and the versus screen call you Vergil from the next fight on.
-3. Pick **Shadow** on the same screen any time to go back.
+The round portrait on the fight HUD is Vergil's from the moment the mod is on: it swaps the built-in hero portrait - the whole photo inside the circle - at the original size, everywhere that portrait is drawn. Disable the mod to restore Shadow's.
 
 ## Select Character
 

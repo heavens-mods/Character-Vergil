@@ -1,7 +1,7 @@
 schema = 1
 id = "character.vergil"
 name = "Vergil"
-version = "1.5.0"
+version = "1.5.1"
 authors = ["kpyr"]
 entrypoint = "scripts/main.lua"
 
