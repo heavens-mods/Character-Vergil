@@ -1,3 +1,9 @@
+## 1.6.0
+
+- The fighter is now called **Vergil** instead of Shadow, everywhere the game names the player: versus screen, fight results and story lines. Patched through the game's own text in all 12 built-in languages (`VERGIL`, `ВЕРГИЛ`, `维吉尔`, `維吉爾`, `버질`, `VERGİL`), so the name follows the player's language; disabling the mod restores Shadow.
+- New fight-HUD portrait: the round avatar is now the anime-style Vergil with the Yamato across his face, drawn at the original portrait's own size (a touch smaller than 1.5.x), and the katana's tip - generated clean, steel with cyan edge glow - extends past the round frame like the bosses' portraits do.
+- Subtitles: the ink band now fits the length of the words instead of one fixed strip, its ends fade out softly instead of ending in a hard rectangle, and the background hides together with the line instead of lingering after the words vanish.
+
 ## 1.5.1
 
 - Fixed fights failing to start: the portrait sprite descriptor used unbracketed pivot values, which the sprite parser rejected ("Expected numeric array"), crashing the avatar picker build and blocking entry into any fight. Arrays are now written as the parser expects.
