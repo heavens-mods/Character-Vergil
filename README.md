@@ -10,11 +10,11 @@ Play as **Vergil** (*Devil May Cry 5*) in Project Eclipse: his portrait on the f
 
 ## Install
 
-Open **Mods → Install ZIP**, select `kpyr-vergil-1.7.0.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
+Open **Mods → Install ZIP**, select `kpyr-vergil-1.7.1.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
 
 ## Fight portrait & name
 
-The round portrait on the fight HUD is Vergil's from the moment the mod is on: it swaps the built-in hero portrait with the anime-style Vergil and his Yamato, drawn at the original portrait's own size, and the katana reaches far past the round frame - the blade itself, with its point at the far end - the way the bosses' portraits carry their weapons. Everywhere that portrait is drawn, it is Vergil's.
+The round portrait on the fight HUD is Vergil's from the moment the mod is on: a black-disc Vergil piece with the Yamato sweeping far past the round frame, tip to edge - the katana carried the way the bosses' portraits carry their weapons. Everywhere that portrait is drawn, it is Vergil's.
 
 The fighter is named **Vergil**, not Shadow: versus screen, fight results and story lines all read Vergil in the player's own language (English, German, Italian, French, Portuguese, Spanish, Turkish, Russian, Chinese, Traditional Chinese, Japanese, Korean). Disable the mod to restore Shadow's name and portrait.
 

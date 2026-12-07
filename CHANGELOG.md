@@ -1,3 +1,7 @@
+## 1.7.1
+
+- The fight-HUD portrait is replaced with the finished Vergil disc art: the black-circle piece with the Yamato sweeping long past the round frame, fitted whole into the sprite so the full blade, tip included, reaches toward the far edge of the portrait.
+
 ## 1.7.0
 
 - Subtitles now follow the game's language: all 29 spoken lines are translated into German, Italian, French, Portuguese, Spanish, Turkish, Russian, both Chinese variants, Japanese and Korean (plus Romanian), so English subtitles appear only when playing in English. The ink band measures the translated line - counting characters, not bytes, so Cyrillic and CJK bands fit their words too.
