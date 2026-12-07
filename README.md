@@ -1,40 +1,36 @@
 # Vergil
 
-Play as **Vergil** (*Devil May Cry 5*) in Project Eclipse: his portrait on the fight HUD, swept-back hair, athletic Son of Sparda silhouette with dynamic split coat tails, English combat quotes with optional styled subtitles, and authentic attack, jump, and hit grunts.
+> “Show me your motivation.”
+
+Play as Vergil from *Devil May Cry 5* in Project Eclipse. The Son of Sparda brings his swept-back hair, sharp facial profile, and flowing split coat to the fight, with his own HUD portrait and voice.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-portrait.jpg" width="380" alt="Vergil with the Yamato, from Devil May Cry 5">
+  <img src="https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-anime.png" width="300" alt="Vergil holding Yamato overhead">
 </p>
 
-![Vergil silhouette rendered by the game's own preview pipeline: unarmed stance, katana stance, front kick](https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-model-preview.png)
+![Vergil in unarmed stance, katana stance, and a front kick](https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-model-preview.png)
 
 ## Install
 
-Open **Mods → Install ZIP**, select `kpyr-vergil-1.8.0.zip`, and choose **Apply & Restart**. Remove any older `local.vergil` copy from **Mods** so only one Vergil entry appears.
+1. In Project Eclipse **1.2.1**, open **Mods → Install ZIP** and select `Character_Vergil-1.0.0.zip`.
+2. If Vergil is already installed, select **Replace mod**, then **Apply & Restart**. Disable any separate `local.vergil` copy to avoid duplicate entries.
+3. Open **Mods → Characters**, select **Vergil**, and choose **Use**. Set **Armor: hidden** to show the full coat silhouette.
 
-## Fight portrait & name
+The character look uses your equipped gear, stats, and moves. Enabling the mod gives Shadow Vergil's portrait and localized name. The model comes from your selection in **Characters**.
 
-The round portrait on the fight HUD is Vergil's from the moment the mod is on: a black-disc Vergil piece with the Yamato sweeping far past the round frame, tip to edge - the katana carried the way the bosses' portraits carry their weapons. Everywhere that portrait is drawn, it is Vergil's.
+## Voice and subtitles
 
-The fighter is named **Vergil**, not Shadow: versus screen, fight results and story lines all read Vergil in the player's own language (English, German, Italian, French, Portuguese, Spanish, Turkish, Russian, Chinese, Traditional Chinese, Japanese, Korean). Disable the mod to restore Shadow's name and portrait.
-
-## Select Character
-
-Open **Mods → Characters**, select **Vergil**, and choose **Use** (**Armor: hidden** keeps Vergil's coat silhouette).
-
-## Combat Voice & Grunts
-
-Open **Options → Mod settings → Vergil**:
+Open **Options → Mod settings → Vergil**.
 
 | Setting | Options |
 | --- | --- |
-| **Vergil combat quotes** | **On** (default) / **Off** — English lines on critical hits, combos 5–10, victories, and defeats. |
-| **Vergil subtitles** | **On** (default) / **Off** — shows each spoken line as a styled subtitle low on the fight screen, translated into the game's language (English only when playing in English; Russian, German, Japanese, Chinese and the rest read their own lines): parchment text on a soft ink band cut to the length of the words, fading out at its ends; band and line vanish together, on-screen time following the length of the phrase. Grunts are never subtitled. |
-| **Vergil attack & hit grunts** | **On (Vergil only)** (default) — sword-swing exhales, jump breaths, and hit grunts only on your fighter, yielding priority to spoken quotes.<br>**Replace all male grunts** — swaps built-in male attack, jump, hit, and KO grunts everywhere (including Dojo sparring and Local Versus).<br>**Off** — disables attack, jump, and hit grunts. |
-| **Vergil voice volume** | **50% – 200%** (default **100%**) — scales both spoken quotes and Vergil-only grunts. |
+| **Vergil combat quotes** | **On** by default. Plays English lines for critical hits, combos of 5–10, wins, and losses. |
+| **Vergil subtitles** | **On** by default. Displays spoken lines in the game language. |
+| **Vergil attack & hit grunts** | **Vergil only** by default. Plays attack, jump, and hit grunts for the player in supported fights. **Replace all male grunts** also swaps the built-in male sounds, including in Dojo sparring and Local Versus. **Off** disables the mod's grunts. |
+| **Vergil voice volume** | **50%–200%**, default **100%**. Applies to quotes and Vergil-only grunts. |
 
-Quotes, subtitles and grunts play in every offline fight the game allows: campaign, bosses, duels, Underworld, ascension, periodic events, and other mods' fights such as the **Eclipse Training Room**. The engine itself runs no mod rules in online Versus, Dojo sparring, or the title screen's sparring; there the **Replace all male grunts** mode still works.
+Quotes and subtitles play in supported offline fights, including Campaign, Underworld, and Training Room battles. Versus and Dojo sparring use the game's native sound events. The selected character look is local to your device.
 
-## Attribution
+## Credits
 
-Vergil and *Devil May Cry* are © Capcom; the artwork above is used to identify the character this mod recreates. Voice lines are performed by Dan Southworth.
+Vergil, *Devil May Cry*, and the character artwork belong to Capcom. Vergil is voiced by Dan Southworth. The 3D model comes from the *Punishing: Gray Raven × Devil May Cry 5* crossover by Kuro Games and Capcom, via the [Source Filmmaker port by Icarus Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3525897090).
