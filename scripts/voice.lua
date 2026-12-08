@@ -1,6 +1,7 @@
 local sf2 = require("sf2")
 local subtitles = require("subtitles")
 local character = require("character")
+local music = require("music")
 
 local voice_enabled = sf2.settings.toggle {
     id = "vergil_voice",
@@ -175,7 +176,7 @@ local ATK_GRUNT_COOLDOWN_FRAMES = 22
 local JMP_GRUNT_COOLDOWN_FRAMES = 28
 local HIT_GRUNT_COOLDOWN_FRAMES = 24
 
-local next_fight, active_fight
+local next_fight, active_fight, next_music_slot
 local fight_counter, frame_now = 0, 0
 local voice_rng
 local round_active, round_result_spoken = false, false
@@ -266,9 +267,10 @@ end
 
 sf2.battles.on_prepare(function(fight)
     if fight.preview then return end
-    next_fight = nil
+    next_fight, next_music_slot = nil, nil
     if not fight.tutorial and character.is_selected() then
         next_fight = fight.id
+        next_music_slot = music.category(fight)
     end
 end)
 
@@ -287,6 +289,8 @@ sf2.battles.register {
                 on_fight_begin = function()
                     stop_active_sound()
                     active_fight, next_fight = character.is_selected() and next_fight or nil, nil
+                    music.start(active_fight and next_music_slot)
+                    next_music_slot = nil
                     frame_now = 0
                     round_active = false
                     round_result_spoken = false
@@ -447,6 +451,7 @@ sf2.battles.register {
                 end,
 
                 on_fight_end = function(_, _, event)
+                    music.stop()
                     if active_fight and not round_result_spoken and event then
                         if event.won then
                             play_voice(win_clips, "win", PRIO_RESULT, frame_now, true)

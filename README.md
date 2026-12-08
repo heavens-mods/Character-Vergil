@@ -34,6 +34,20 @@ Open **Options → Mod settings → Vergil**. For phones, start with the default
 
 Vergil's voice and subtitles play in supported offline fights, including Campaign, offline Underworld, and fights launched by the Eclipse Training Room mod. Versus and standard Dojo sparring use the game's own sounds. The selected character look is local to your device.
 
+### Fight music
+
+When soundtrack files are installed, **Options → Mod settings → Vergil → Fight music** lets you choose any installed track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
+
+| Fight | Default track | File under `assets/audio/music/` |
+| --- | --- | --- |
+| Regular fights, including tournaments and duels | Vergil Battle 1 | `vergil_battle_1.ogg` |
+| Campaign bosses | The Duel | `the_duel.ogg` |
+| Campaign finale against Titan | Bury the Light | `bury_the_light.ogg` |
+| Offline Underworld | Vergil Battle 2 | `vergil_battle_2.ogg` |
+| Late DE128 Underworld bosses | Vergil Battle 3 | `vergil_battle_3.ogg` |
+
+Add your Ogg Vorbis files to that folder in the installed mod and restart Eclipse to make them available. A category whose default track is missing starts with the game's music.
+
 ## Credits
 
 Vergil, *Devil May Cry*, and the character artwork belong to Capcom. Vergil is voiced by Dan Southworth. The 3D model comes from the *Punishing: Gray Raven × Devil May Cry 5* crossover by Kuro Games and Capcom, via the [Source Filmmaker port by Icarus Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3525897090).

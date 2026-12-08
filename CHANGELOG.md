@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2+dev.1
+
+- Added optional fight music for Vergil with separate track choices for regular fights, campaign bosses, the Titan finale, and two offline Underworld categories.
+- Each category can keep the game's original music.
+- This test ZIP uses 30-second track previews so the defaults and custom routing can be tried in-game.
+
 ## 1.0.1
 
 - Reduced Vergil's model from 5,080 to 2,715 triangles for lower rendering load on phones. Kept the original face mesh and animated coat tails.
