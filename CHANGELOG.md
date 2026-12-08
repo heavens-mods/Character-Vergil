@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1+dev.5
+
+- Fixed the resolution labels in the in-game settings font.
+
 ## 1.0.1+dev.4
 
 - Added a portrait resolution setting with 512 × 512 as the default and 1024 × 1024 as an option.

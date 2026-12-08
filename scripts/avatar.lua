@@ -15,8 +15,8 @@ local resolution = sf2.settings.choice {
     id = "vergil_portrait_resolution",
     label = sf2.text.get("setting.vergil_portrait_resolution"),
     choices = {
-        { id = "512", label = "512 × 512" },
-        { id = "1024", label = "1024 × 1024" },
+        { id = "512", label = "512 X 512" },
+        { id = "1024", label = "1024 X 1024" },
     },
     default = "512",
     restart = true,
