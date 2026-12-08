@@ -10,27 +10,29 @@ Play as Vergil from *Devil May Cry 5* in Project Eclipse. The Son of Sparda brin
 
 ![Vergil in unarmed stance, katana stance, and a front kick](https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-model-preview.png)
 
-## Install
+## Install or update
 
-1. In Project Eclipse **1.2.2**, open **Mods → Install ZIP** and select the Vergil ZIP.
-2. If Vergil is already installed, select **Replace mod**, then **Apply & Restart**. Disable any separate `local.vergil` copy to avoid duplicate entries.
-3. Open **Mods → Characters**, select **Vergil**, and choose **Use**. Set **Armor: hidden** to show the full coat silhouette.
+1. In Project Eclipse **1.2.2**, open **Mods → Install ZIP** and select the **Character Vergil** ZIP.
+2. If Vergil is already installed, choose **Replace mod**. Then choose **Apply & Restart**.
+3. If you're installing for the first time, open **Mods → Characters**, select **Vergil**, and choose **Use**. Set **Armor: hidden** to show the full coat silhouette.
 
-The character look uses your equipped gear, stats, and moves. Select Vergil in **Characters** to use his portrait and localized name on the fight HUD, along with his combat voice. Selecting another look restores the default portrait and the player's own name if Vergil had changed them.
+If you already use Vergil, your current selection picks up the optimized model automatically after the restart. Your save, gear, stats, and moves carry over. If you use an older `local.vergil` copy, disable it and select **Vergil** again after updating.
+
+Vergil's portrait, name, and combat voice follow the selected look. Choosing another look restores your default HUD portrait and player name if Vergil had changed them.
 
 ## Mod settings
 
-Open **Options → Mod settings → Vergil**.
+Open **Options → Mod settings → Vergil**. For phones, start with the default **512 X 512** portrait. Choose **1024 X 1024** for a sharper portrait and restart Eclipse to apply it.
 
 | Setting | Options |
 | --- | --- |
+| **Portrait resolution** | **512 X 512** by default. **1024 X 1024** uses the full-resolution artwork. Both draw at the same size in the HUD. |
 | **Vergil combat quotes** | **On** by default. Plays English lines for critical hits, combos of 5–10, wins, and losses. |
 | **Vergil subtitles** | **On** by default. Displays spoken lines in the game language. |
 | **Vergil attack & hit grunts** | **On** by default. Plays Vergil's attack, jump, and hit grunts for the player in supported fights. |
 | **Vergil voice volume** | **50%–200%**, default **100%**. Applies to quotes and Vergil-only grunts. |
-| **Portrait resolution** | **512 × 512** by default. Choose **1024 × 1024** for more detail. Changes apply after restarting Eclipse. |
 
-Vergil's voice and subtitles play in supported offline fights, including Campaign, Underworld, and Training Room battles. Versus and Dojo sparring use the game's native sound events. The selected character look is local to your device.
+Vergil's voice and subtitles play in supported offline fights, including Campaign, offline Underworld, and fights launched by the Eclipse Training Room mod. Versus and standard Dojo sparring use the game's own sounds. The selected character look is local to your device.
 
 ## Credits
 

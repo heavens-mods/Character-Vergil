@@ -1,28 +1,12 @@
 # Changelog
 
-## 1.0.1+dev.5
+## 1.0.1
 
-- Fixed the resolution labels in the in-game settings font.
-
-## 1.0.1+dev.4
-
-- Added a portrait resolution setting with 512 × 512 as the default and 1024 × 1024 as an option.
-
-## 1.0.1+dev.3
-
-- Restored finer HUD portrait detail with a 512 × 512 export from the original artwork.
-
-## 1.0.1+dev.2
-
-- Reduced Vergil's mesh from 5,080 to 2,715 triangles while preserving the face mesh and animated coat tails.
-- Reduced the fight portrait texture from 1024 × 1024 to 256 × 256.
-- Switched quotes and grunts to mono PCM and removed duplicate playback at boosted volume. Subtitles now reuse one HUD panel per fight.
-- Deferred the saved portrait and name update until a campaign screen has finished loading.
-
-## 1.0.1+dev.1
-
-- Tied Vergil's fight portrait, name, voice lines, grunts, and subtitles to the selection in **Mods → Characters**.
-- Retired global male voice replacement so other fighters keep their own sounds.
+- Reduced Vergil's model from 5,080 to 2,715 triangles for lower rendering load on phones. Kept the original face mesh and animated coat tails.
+- Added **Portrait resolution** in **Options → Mod settings → Vergil**. The default is **512 X 512**, with **1024 X 1024** available for more detail. Restart Eclipse after changing it.
+- Switched combat quotes and grunts to mono PCM audio with a single playback instance at every volume. Subtitles reuse one HUD panel per fight.
+- Vergil's HUD portrait, name, voice, grunts, and subtitles now follow the look selected in **Mods → Characters**. Other fighters retain their own voices.
+- Deferred the profile's portrait and name update until a campaign screen has loaded.
 
 ## 1.0.0
 
