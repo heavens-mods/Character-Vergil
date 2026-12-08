@@ -36,16 +36,6 @@ local voice_volume = sf2.settings.choice {
     default = "100",
 }
 
-local volume_scales = {
-    ["50"]  = 0.50,
-    ["75"]  = 0.75,
-    ["100"] = 1.00,
-    ["125"] = 1.25,
-    ["150"] = 1.50,
-    ["175"] = 1.75,
-    ["200"] = 2.00,
-}
-
 local function load_clips(names)
     local list = {}
     for _, name in ipairs(names) do
@@ -186,52 +176,35 @@ local JMP_GRUNT_COOLDOWN_FRAMES = 28
 local HIT_GRUNT_COOLDOWN_FRAMES = 24
 
 local next_fight, active_fight
-local fight_counter, round_counter, roll_counter = 0, 0, 0
+local fight_counter, frame_now = 0, 0
+local voice_rng
 local round_active, round_result_spoken = false, false
 local last_seen_combo, spoken_combo_tier = 0, 0
 local last_crit_frame = -1000
 local last_atk_grunt_frame = -1000
 local last_jmp_grunt_frame = -1000
 local last_hit_grunt_frame = -1000
-local current_sounds = {}
+local current_sound
 local current_prio = 0
 local last_picked = {}
 
-local function is_voice_playing()
-    for i = 1, #current_sounds do
-        if sf2.audio.is_playing(current_sounds[i]) then
-            return true
-        end
-    end
-    return false
-end
-
 local function stop_active_sound()
-    for i = 1, #current_sounds do
-        if sf2.audio.is_playing(current_sounds[i]) then
-            sf2.audio.stop(current_sounds[i])
-        end
+    if current_sound then
+        sf2.audio.stop(current_sound)
     end
-    current_sounds = {}
+    current_sound = nil
     current_prio = 0
 end
 
-local function next_rng(frame)
-    roll_counter = roll_counter + 1
-    local fight_id = active_fight and active_fight.id or "fight"
-    return sf2.random.stream("vergil_voice", fight_id, fight_counter, round_counter, frame or 0, roll_counter)
-end
-
-local function pick_clip(pool, pool_key, frame)
+local function pick_clip(pool, pool_key)
     local count = #pool
-    if count <= 1 then return pool[1] end
-    local rng = next_rng(frame)
-    local idx = rng:integer(1, count)
+    if count == 1 then return pool[1], 1 end
+    local idx = voice_rng:integer(1, count)
     if idx == last_picked[pool_key] then
         idx = (idx % count) + 1
     end
     last_picked[pool_key] = idx
-    return pool[idx]
+    return pool[idx], idx
 end
 
 local function emit_clip(pool, pool_key, priority, frame, use_real_clock)
@@ -239,51 +212,31 @@ local function emit_clip(pool, pool_key, priority, frame, use_real_clock)
         return false
     end
 
-    local playing = is_voice_playing()
-    if not playing then
-        current_sounds = {}
+    if current_sound and sf2.audio.is_playing(current_sound) then
+        if priority < current_prio or priority == PRIO_GRUNT then
+            return false
+        end
+        stop_active_sound()
+    else
+        current_sound = nil
         current_prio = 0
     end
 
-    if playing then
-        if priority < current_prio then
-            return false
-        end
-        if priority == PRIO_GRUNT and current_prio >= PRIO_GRUNT then
-            return false
-        end
-        if priority == PRIO_CRIT and current_prio == PRIO_CRIT then
-            if frame and (frame - last_crit_frame) < CRIT_COOLDOWN_FRAMES then
-                return false
-            end
-        end
-        stop_active_sound()
-    end
-
-    local scale = volume_scales[sf2.settings.get(voice_volume)] or 1.00
-    local clock_kind = use_real_clock and "real" or "game"
-    local clip = pick_clip(pool, pool_key, frame)
-
-    local primary_vol = math.min(1.0, scale)
-    local inst1 = sf2.audio.try_play(clip, { volume = primary_vol, clock = clock_kind })
-    if not inst1 then
-        return false
-    end
-
-    current_sounds = { inst1 }
-    if scale > 1.001 then
-        local boost_vol = math.min(1.0, scale - 1.0)
-        local inst2 = sf2.audio.try_play(clip, { volume = boost_vol, clock = clock_kind })
-        if inst2 then
-            current_sounds[2] = inst2
-        end
-    end
+    local clip, index = pick_clip(pool, pool_key)
+    -- The clips are mastered with the boost baked in so each cue needs one voice.
+    current_sound = sf2.audio.try_play(clip, {
+        volume = (tonumber(sf2.settings.get(voice_volume)) or 100) / 200,
+        clock = use_real_clock and "real" or "game",
+    })
+    if not current_sound then return false end
 
     current_prio = priority
-    if priority == PRIO_CRIT and frame then
+    if priority == PRIO_CRIT then
         last_crit_frame = frame
     end
-    subtitles.show(pool_key, last_picked[pool_key], frame)
+    if priority ~= PRIO_GRUNT then
+        subtitles.show(pool_key, index, frame)
+    end
     return true
 end
 
@@ -315,7 +268,7 @@ sf2.battles.on_prepare(function(fight)
     if fight.preview then return end
     next_fight = nil
     if not fight.tutorial and character.is_selected() then
-        next_fight = { id = fight.id }
+        next_fight = fight.id
     end
 end)
 
@@ -334,21 +287,23 @@ sf2.battles.register {
                 on_fight_begin = function()
                     stop_active_sound()
                     active_fight, next_fight = character.is_selected() and next_fight or nil, nil
-                    fight_counter = fight_counter + 1
-                    round_counter = 0
+                    frame_now = 0
                     round_active = false
                     round_result_spoken = false
                     subtitles.close()
                     if active_fight then
-                        sf2.log.info("Vergil combat voice active for fight " .. active_fight.id)
+                        fight_counter = fight_counter + 1
+                        voice_rng = sf2.random.stream("vergil_voice", active_fight, fight_counter)
                     end
                 end,
 
                 on_round_begin = function()
                     stop_active_sound()
-                    subtitles.close()
-                    round_counter = round_counter + 1
+                    subtitles.hide()
                     round_active = active_fight ~= nil
+                    if round_active and sf2.settings.get(voice_enabled) then
+                        subtitles.prepare()
+                    end
                     round_result_spoken = false
                     last_seen_combo = 0
                     spoken_combo_tier = 0
@@ -360,7 +315,8 @@ sf2.battles.register {
 
                 on_tick = function(_, _, event)
                     if active_fight and event and event.frame then
-                        subtitles.on_tick(event.frame)
+                        frame_now = event.frame
+                        subtitles.on_tick(frame_now)
                     end
                 end,
 
@@ -387,8 +343,7 @@ sf2.battles.register {
 
                     if light_attack_moves[anim] then
                         if (frame - last_atk_grunt_frame) >= ATK_GRUNT_COOLDOWN_FRAMES then
-                            local rng = next_rng(frame)
-                            if rng:integer(1, 100) <= 78 then
+                            if voice_rng:integer(1, 100) <= 78 then
                                 if emit_clip(light_atk_clips, "grunt_light", PRIO_GRUNT, frame, false) then
                                     last_atk_grunt_frame = frame
                                 end
@@ -399,8 +354,7 @@ sf2.battles.register {
 
                     if jump_moves[anim] then
                         if (frame - last_jmp_grunt_frame) >= JMP_GRUNT_COOLDOWN_FRAMES then
-                            local rng = next_rng(frame)
-                            if rng:integer(1, 100) <= 70 then
+                            if voice_rng:integer(1, 100) <= 70 then
                                 if emit_clip(jump_clips, "grunt_jump", PRIO_GRUNT, frame, false) then
                                     last_jmp_grunt_frame = frame
                                 end
@@ -425,7 +379,7 @@ sf2.battles.register {
                     end
                 end,
 
-                on_combo_changed = function(_, fighter, event)
+                on_combo_changed = function(_, _, event)
                     if not round_active or round_result_spoken then return end
                     local combo = event and event.combo or 0
                     if combo < last_seen_combo or combo < 5 then
@@ -436,24 +390,21 @@ sf2.battles.register {
                     if combo >= 5 and combo <= 10 and combo > spoken_combo_tier then
                         local tier_pool = combo_clips[combo]
                         if tier_pool then
-                            local view = fighter:snapshot()
                             spoken_combo_tier = combo
-                            play_voice(tier_pool, "combo_" .. tostring(combo), PRIO_COMBO, view and view.frame or 0, false)
+                            play_voice(tier_pool, "combo_" .. tostring(combo), PRIO_COMBO, frame_now, false)
                         end
                     end
                 end,
 
-                on_critical = function(_, fighter, event)
+                on_critical = function(_, _, event)
                     if not round_active or round_result_spoken then return end
                     if event and type(event.health_after) == "number" and event.health_after <= 0 then
                         return
                     end
-                    local view = fighter:snapshot()
-                    local frame = view and view.frame or 0
-                    if (frame - last_crit_frame) < CRIT_COOLDOWN_FRAMES and current_prio == PRIO_CRIT then
+                    if (frame_now - last_crit_frame) < CRIT_COOLDOWN_FRAMES and current_prio == PRIO_CRIT then
                         return
                     end
-                    play_voice(crit_clips, "crit", PRIO_CRIT, frame, false)
+                    play_voice(crit_clips, "crit", PRIO_CRIT, frame_now, false)
                 end,
 
                 on_damage_dealt = function(_, fighter, event)
@@ -465,27 +416,24 @@ sf2.battles.register {
                             return
                         end
                         round_result_spoken = true
-                        play_voice(win_clips, "win", PRIO_RESULT, view and view.frame or 0, true)
+                        play_voice(win_clips, "win", PRIO_RESULT, frame_now, true)
                     end
                 end,
 
-                on_damage_received = function(_, fighter, event)
+                on_damage_received = function(_, _, event)
                     if not round_active or round_result_spoken then return end
                     if event and type(event.health_before) == "number" and event.health_before > 0
                         and type(event.health_after) == "number" and event.health_after <= 0 then
-                        local view = fighter:snapshot()
                         round_result_spoken = true
-                        play_voice(lose_clips, "lose", PRIO_RESULT, view and view.frame or 0, true)
+                        play_voice(lose_clips, "lose", PRIO_RESULT, frame_now, true)
                         return
                     end
 
                     local mode = sf2.settings.get(grunts_mode)
                     if mode ~= "off" and event and type(event.damage) == "number" and event.damage > 0 then
-                        local view = fighter:snapshot()
-                        local frame = view and view.frame or 0
-                        if (frame - last_hit_grunt_frame) >= HIT_GRUNT_COOLDOWN_FRAMES then
-                            if emit_clip(hit_clips, "grunt_hit", PRIO_GRUNT, frame, false) then
-                                last_hit_grunt_frame = frame
+                        if (frame_now - last_hit_grunt_frame) >= HIT_GRUNT_COOLDOWN_FRAMES then
+                            if emit_clip(hit_clips, "grunt_hit", PRIO_GRUNT, frame_now, false) then
+                                last_hit_grunt_frame = frame_now
                             end
                         end
                     end
@@ -499,17 +447,18 @@ sf2.battles.register {
                 end,
 
                 on_fight_end = function(_, _, event)
-                    subtitles.close()
                     if active_fight and not round_result_spoken and event then
-                        round_result_spoken = true
                         if event.won then
-                            play_voice(win_clips, "win", PRIO_RESULT, 9999, true)
+                            play_voice(win_clips, "win", PRIO_RESULT, frame_now, true)
                         else
-                            play_voice(lose_clips, "lose", PRIO_RESULT, 9999, true)
+                            play_voice(lose_clips, "lose", PRIO_RESULT, frame_now, true)
                         end
+                    else
+                        subtitles.close()
                     end
                     round_active = false
                     active_fight = nil
+                    voice_rng = nil
                 end,
             },
         }},

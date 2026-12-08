@@ -25,9 +25,9 @@
   "mapping_method": "names",
   "mapping_notes": [
     "Source: Punishing: Gray Raven x Devil May Cry 5 Vergil (SFM Steam Workshop 3525897090, ported by Icarus Workshop; original crossover model by Kuro Games & Capcom), Source MDL v49, 21060 active vertices, 172 bones.",
-    "Split DMC5 coat tails lengthened to lower-calf height, swept sleekly behind the legs for crisp SF2 stance silhouettes, and bound to 12 <Dynamic> 3D spring bones across all 42 coat-tail bones.",
+    "Split coat tails are driven by six dynamic spring bones across three chains.",
     "Athletic V-taper sculpt applied (broad shoulders & chest, corseted waist, defined arms & legs), with palms baked into Yamato katana-grip fists.",
-    "Restored the original FACE surface. Welded UV seam duplicates before filtering enclosed islands, removed unused vertices before simplification, and bound the surface to the existing NHead-to-NTop frame. The complete skin has 2996 render vertices."
+    "The original FACE surface is bound to the NHead-to-NTop frame. The mobile mesh preserves all face vertices and triangles."
   ],
   "repaired_vertices": 0,
   "warrior": "character.vergil:warriors/authored_character",
@@ -192,29 +192,29 @@
     {
       "name": "VergilCoat",
       "source_vertices": 2920,
-      "vertices": 902,
-      "triangles": 1723,
+      "vertices": 480,
+      "triangles": 892,
       "specks_removed": 0
     },
     {
       "name": "VergilVestGloves",
       "source_vertices": 1293,
-      "vertices": 348,
-      "triangles": 563,
+      "vertices": 173,
+      "triangles": 269,
       "specks_removed": 0
     },
     {
       "name": "VergilCoatTatters",
       "source_vertices": 327,
-      "vertices": 150,
-      "triangles": 192,
+      "vertices": 80,
+      "triangles": 94,
       "specks_removed": 0
     },
     {
       "name": "VergilPants",
       "source_vertices": 2390,
-      "vertices": 305,
-      "triangles": 510,
+      "vertices": 178,
+      "triangles": 278,
       "specks_removed": 0
     },
     {
@@ -227,26 +227,26 @@
     {
       "name": "VergilBodySkin",
       "source_vertices": 856,
-      "vertices": 190,
-      "triangles": 267,
+      "vertices": 95,
+      "triangles": 97,
       "specks_removed": 0
     },
     {
       "name": "VergilHair",
       "source_vertices": 5866,
-      "vertices": 537,
-      "triangles": 871,
+      "vertices": 250,
+      "triangles": 383,
       "specks_removed": 0
     },
     {
       "name": "VergilBoots",
       "source_vertices": 4466,
-      "vertices": 293,
-      "triangles": 476,
+      "vertices": 153,
+      "triangles": 224,
       "specks_removed": 0
     }
   ],
-  "max_vertices": 3000,
+  "max_vertices": 1736,
   "rig_sha256": "fef4d62f378c6eeb75ddea05a58899719ffa6b9f7fe4b46430c74e6ba1324dc0",
   "combat": "core unarmed defaults",
   "renderer": "planar weighted side-view silhouette on a proportioned visual rig",

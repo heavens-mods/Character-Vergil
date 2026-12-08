@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1+dev.2
+
+- Reduced Vergil's mesh from 5,080 to 2,715 triangles while preserving the face mesh and animated coat tails.
+- Reduced the fight portrait texture from 1024 × 1024 to 256 × 256.
+- Switched quotes and grunts to mono PCM and removed duplicate playback at boosted volume. Subtitles now reuse one HUD panel per fight.
+- Deferred the saved portrait and name update until a campaign screen has finished loading.
+
 ## 1.0.1+dev.1
 
 - Tied Vergil's fight portrait, name, voice lines, grunts, and subtitles to the selection in **Mods → Characters**.

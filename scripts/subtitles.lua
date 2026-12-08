@@ -73,99 +73,18 @@ for _, pool in pairs(phrases) do
     end
 end
 
--- The ink band behind the line, a sprite with soft alpha-faded ends, so the
--- background fades out at its edges instead of ending in a hard rectangle.
 local band = sf2.assets.sprite("sprites/vergil_subtitle_band")
-
--- Approximate the width the line takes at font size 25, so the band fits the
--- words: narrow and wide letters are weighted, padding is added, and the
--- result stays within the sprite's reach. Walks UTF-8 by its byte lead so
--- Cyrillic lines and CJK lines measure in characters, not bytes.
-local char_w = {
-    [" "] = 7, ["."] = 6, [","] = 6, ["'"] = 4, ["!"] = 5, ["?"] = 6,
-    ["-"] = 8, [":"] = 6, [";"] = 6,
-    i = 6, j = 6, l = 6, t = 7, f = 7, r = 7, I = 7,
-    m = 17, w = 16, M = 17, W = 18,
-    ["0"] = 14, ["1"] = 14, ["2"] = 14, ["3"] = 14, ["4"] = 14,
-    ["5"] = 14, ["6"] = 14, ["7"] = 14, ["8"] = 14, ["9"] = 14,
-}
-
-local function line_width(text)
-    local w = 64
-    local i, n = 1, #text
-    while i <= n do
-        local b = text:byte(i)
-        local cw
-        if b < 0x80 then
-            local c = text:sub(i, i)
-            cw = char_w[c]
-            if not cw then
-                cw = (c:lower() == c) and 11 or 14
-            end
-            i = i + 1
-        elseif b < 0xE0 then
-            cw = 12      -- Cyrillic, Greek, extended Latin
-            i = i + 2
-        elseif b < 0xF0 then
-            cw = 25      -- CJK ideographs
-            i = i + 3
-        else
-            cw = 25
-            i = i + 4
-        end
-        w = w + cw
-    end
-    if w < 200 then w = 200 end
-    if w > 880 then w = 880 end
-    return w
-end
-
--- One view per fight, reused while the words fit the same band width and
--- opened again when a longer or shorter line needs a different one. The band
--- art and the line sit in a stack, the art under the text; hiding the root
--- hides both, so the background never outlives the words. The combat clock
--- ticks 60 frames per active second and stands still during pauses and round
--- transitions, matching how the phrases themselves play.
-local view = nil
-local view_width = nil
-local hide_at_frame = nil
-local logged_active = false
+local view
+local hide_at_frame
 
 local function is_open()
     return view ~= nil and sf2.ui.is_open(view)
 end
 
-local function close()
-    if is_open() then
-        sf2.ui.close(view)
-    end
-    view = nil
-    view_width = nil
-    hide_at_frame = nil
-end
-
--- Show the subtitle for pool `pool_key`, clip `index`, at combat `frame`.
-local function show(pool_key, index, frame)
-    if not sf2.settings.get(enabled) then
-        return
-    end
-    local pool = phrases[pool_key]
-    local entry = pool and pool[index]
-    if not entry then
-        return
-    end
-
-    local line = sf2.text.read(entry.text)
-    if not line or line == "" then
-        return
-    end
-
-    local width = line_width(line)
-
-    if not is_open() or view_width ~= width then
-        if is_open() then
-            sf2.ui.close(view)
-        end
+local function prepare()
+    if not sf2.settings.get(enabled) then return false end
+    if not is_open() then
+        hide_at_frame = nil
         view = sf2.ui.open {
             id = "vergil_subtitle",
             mount = "hud",
@@ -173,42 +92,53 @@ local function show(pool_key, index, frame)
             root = {
                 id = "band",
                 kind = "stack",
-                width = width,
+                width = 880,
                 height = 56,
+                visible = false,
                 children = {
-                    { id = "art", kind = "image", width = width, height = 56, sprite = band },
-                    { id = "line", kind = "text", width = width, height = 56,
-                      text = line,
-                      style = { font_size = 25, text_align = "center",
-                                text_color = "#EBE1CD" } },
+                    { id = "art", kind = "image", width = 880, height = 56, sprite = band },
+                    { id = "line", kind = "text", width = 880, height = 56, text = "",
+                      style = { font_size = 25, text_align = "center", text_color = "#EBE1CD" } },
                 },
             },
         }
-        view_width = width
-        if not logged_active then
-            logged_active = true
-            sf2.log.info("Vergil subtitles active")
-        end
-    else
-        sf2.ui.update(view, "line", { text = line })
-        sf2.ui.update(view, "band", { visible = true })
     end
-
-    hide_at_frame = (frame or 0) + math.ceil(entry.hold * 60)
+    return view ~= nil
 end
 
--- Called from the behavior's on_tick with the current combat frame.
-local function on_tick(frame)
-    if hide_at_frame and is_open() then
-        if (frame or 0) >= hide_at_frame then
-            sf2.ui.update(view, "band", { visible = false })
-            hide_at_frame = nil
-        end
+local function close()
+    if is_open() then sf2.ui.close(view) end
+    view = nil
+    hide_at_frame = nil
+end
+
+local function hide()
+    if not hide_at_frame then return end
+    if is_open() then sf2.ui.update(view, "band", { visible = false }) end
+    hide_at_frame = nil
+end
+
+local function show(pool_key, index, frame)
+    local pool = phrases[pool_key]
+    local entry = pool and pool[index]
+    if not entry or not prepare() then return end
+
+    local line = sf2.text.read(entry.text)
+    if not line or line == "" then return end
+
+    sf2.ui.update(view, "line", { text = line })
+    if not hide_at_frame then
+        sf2.ui.update(view, "band", { visible = true })
     end
+    hide_at_frame = frame + math.ceil(entry.hold * 60)
 end
 
 return {
+    prepare = prepare,
     show = show,
-    on_tick = on_tick,
+    on_tick = function(frame)
+        if hide_at_frame and frame >= hide_at_frame then hide() end
+    end,
+    hide = hide,
     close = close,
 }

@@ -35,8 +35,8 @@ local function sync_avatar()
 end
 
 sf2.story.on("session", function()
+    -- The profile can be read here, but persist the portrait after a screen opens.
     last_synced = nil
-    sync_avatar()
 end)
 
 sf2.story.on("scene_enter", function(event)
