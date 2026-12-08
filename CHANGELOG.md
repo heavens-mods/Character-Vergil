@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2+dev.4
+
+- The local test build now plays the full-length **Bury the Light**, **The Duel**, and **Vergil Battle Themes 1–3**.
+- Documented the soundtrack setup and added credits for the original recordings.
+
 ## 1.0.2+dev.3
 
 - **All off** now disables Vergil's combat grunts and returns fights to the game's soundtrack. Track preferences are saved for when the soundtrack is enabled again.

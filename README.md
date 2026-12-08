@@ -38,20 +38,26 @@ Vergil's voice and subtitles play in supported offline fights, including Campaig
 
 ### Fight music
 
+The **1.0.2+dev.4** local test build uses full-length versions of all five themes. For source builds, add your own Ogg Vorbis copies using the filenames below.
+
 When soundtrack files are installed, **Options → Mod settings → Vergil → Fight music** lets you choose any installed track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
 
 **Music mode** defaults to **By fight type**. Choose **Random every fight** to pick one installed track at the start of each fight and keep it through all rounds. Choose **Original game music** to use the normal soundtrack across all fights.
 
 | Fight | Default track | File under `assets/audio/music/` |
 | --- | --- | --- |
-| Regular fights, including tournaments and duels | Vergil Battle 1 | `vergil_battle_1.ogg` |
+| Regular fights, including tournaments and duels | Vergil Battle Theme 1 | `vergil_battle_1.ogg` |
 | Campaign bosses | The Duel | `the_duel.ogg` |
 | Campaign finale against Titan | Bury the Light | `bury_the_light.ogg` |
-| Offline Underworld | Vergil Battle 2 | `vergil_battle_2.ogg` |
-| Late DE128 Underworld bosses | Vergil Battle 3 | `vergil_battle_3.ogg` |
+| Offline Underworld | Vergil Battle Theme 2 | `vergil_battle_2.ogg` |
+| Late DE128 Underworld bosses | Vergil Battle Theme 3 | `vergil_battle_3.ogg` |
 
 Add your Ogg Vorbis files to that folder in the installed mod and restart Eclipse to make them available. A category whose default track is missing starts with the game's music.
 
 ## Credits
 
 Vergil, *Devil May Cry*, and the character artwork belong to Capcom. Vergil is voiced by Dan Southworth. The 3D model comes from the *Punishing: Gray Raven × Devil May Cry 5* crossover by Kuro Games and Capcom, via the [Source Filmmaker port by Icarus Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3525897090).
+
+- **Bury the Light** — music by Casey Edwards, vocals by Victor Borba, and drums by Anup Sastry. [Official soundtrack](https://store.steampowered.com/app/1426700/)
+- **The Duel** — Casey Edwards. [Official track](https://music.apple.com/us/song/the-duel/1455567232)
+- **Vergil Battle Themes 1–3** — Capcom Sound Team. The *Devil May Cry 3* soundtrack credits Tetsuya Shibata and Kento Hasegawa as composers. [Official soundtrack](https://store.steampowered.com/app/1426680/)
