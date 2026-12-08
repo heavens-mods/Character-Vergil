@@ -1,5 +1,6 @@
 local sf2 = require("sf2")
 local subtitles = require("subtitles")
+local character = require("character")
 
 local voice_enabled = sf2.settings.toggle {
     id = "vergil_voice",
@@ -14,7 +15,6 @@ local grunts_mode = sf2.settings.choice {
     description = sf2.text.get("setting.vergil_grunts_description"),
     choices = {
         { id = "player",  label = sf2.text.get("setting.vergil_grunts_player") },
-        { id = "replace", label = sf2.text.get("setting.vergil_grunts_replace") },
         { id = "off",     label = sf2.text.get("setting.vergil_grunts_off") },
     },
     default = "player",
@@ -70,46 +70,6 @@ local light_atk_clips = load_clips({ "grunt_atk_1", "grunt_atk_2", "grunt_atk_3"
 local heavy_atk_clips = load_clips({ "grunt_atk_5", "grunt_atk_6", "grunt_atk_7", "grunt_atk_8" })
 local jump_clips = load_clips({ "grunt_jmp_1", "grunt_jmp_2", "grunt_jmp_3" })
 local hit_clips = load_clips({ "grunt_hit_1", "grunt_hit_2", "grunt_hit_3", "grunt_hit_4", "grunt_hit_5" })
-local ko_clip = sf2.assets.audio("audio/grunt_ko_1")
-
--- Optional full native male grunt replacement (active when vergil_grunts == "replace", works in Dojo & Local Versus too)
-local native_sound_swaps = {
-    { "snd_m_pl_attack1",   light_atk_clips[1] },
-    { "snd_m_pl_attack2",   light_atk_clips[2] },
-    { "snd_m_pl_attack3",   light_atk_clips[3] },
-    { "snd_m_pl_attack4",   light_atk_clips[4] },
-    { "snd_m_pl_attack5",   heavy_atk_clips[2] },
-    { "snd_m_pl_attack6",   heavy_atk_clips[4] },
-    { "snd_m_pl_jump1",     jump_clips[1] },
-    { "snd_m_pl_jump2",     jump_clips[2] },
-    { "snd_m_pl_jump3",     jump_clips[3] },
-    { "snd_m_pl_hit2",      hit_clips[2] },
-    { "snd_m_cough",        hit_clips[3] },
-    { "snd_low_pl_attack1", light_atk_clips[1] },
-    { "snd_low_pl_attack2", light_atk_clips[2] },
-    { "snd_low_pl_attack3", light_atk_clips[3] },
-    { "snd_low_pl_attack4", light_atk_clips[4] },
-    { "snd_low_pl_attack5", heavy_atk_clips[2] },
-    { "snd_low_pl_attack6", heavy_atk_clips[4] },
-    { "snd_low_pl_jump1",   jump_clips[1] },
-    { "snd_low_pl_jump2",   jump_clips[2] },
-    { "snd_low_pl_jump3",   jump_clips[3] },
-    { "snd_low_pl_hit1",    hit_clips[1] },
-    { "snd_low_pl_hit2",    hit_clips[2] },
-    { "snd_low_pl_hit3",    hit_clips[4] },
-    { "snd_low_pl_hit4",    hit_clips[5] },
-    { "snd_low_pl_death",   ko_clip },
-}
-
-for i = 1, #native_sound_swaps do
-    local entry = native_sound_swaps[i]
-    sf2.assets.replace {
-        sound = entry[1],
-        replacement = entry[2],
-        setting = grunts_mode,
-        choice = "replace",
-    }
-end
 
 local light_attack_moves = {
     ["AirPunch"]=true, ["ArcaneMartialArtProjectileFlight"]=true, ["ArcaneMartialArtProjectileStart"]=true, ["ArcaneMartialArtPunchHitBox"]=true, ["BackKick"]=true, ["BatonsLowSlash"]=true,
@@ -215,70 +175,6 @@ local jump_moves = {
     ["WallJump_200"]=true, ["WallJump_200_PVP"]=true, ["WallJump_250"]=true, ["WallJump_250_PVP"]=true, ["WallJump_50"]=true, ["WallJump_50_PVP"]=true,
     ["WallRunUp"]=true,
 }
-local native_voiced_moves = {
-    ["AbilityBuffPotionPlayer"]=true, ["AbilityRootPotionPlayer"]=true, ["AirPunch"]=true, ["AssistantBigMagariYariPlayer"]=true, ["AssistantBigMagariYariStart"]=true, ["AssistantBigNaginataStart"]=true,
-    ["AssistantLeave"]=true, ["AssistantLongKatanaEnd"]=true, ["AssistantLongKatanaStart"]=true, ["AssistantUniqGlaiveEnd"]=true, ["AssistantUniqGlaivePlayer"]=true, ["AssistantUniqGlaiveStart"]=true,
-    ["AxeKick"]=true, ["AxeKickOld"]=true, ["AxesDoubleSlash"]=true, ["AxesHeavySlash"]=true, ["AxesLowSlash"]=true, ["AxesSlash"]=true,
-    ["AxesSpinningSlash"]=true, ["AxesSuperSlash"]=true, ["AxesUpperSlash"]=true, ["BackFlip"]=true, ["BackFlipKick"]=true, ["BackKick"]=true,
-    ["BackRoll"]=true, ["BatonsDoubleSlash"]=true, ["BatonsHeavySlash"]=true, ["BatonsLowSlash"]=true, ["BatonsSlash"]=true, ["BatonsSpinningSlash"]=true,
-    ["BatonsSuperSlash"]=true, ["BatonsUpperSlash"]=true, ["BattleHammersSuperSlash"]=true, ["BigSwordsSuperSlash"]=true, ["ButcherKnivesSuperSlash"]=true, ["ClawsDoubleSlash"]=true,
-    ["ClawsHeavySlash"]=true, ["ClawsLowSlash"]=true, ["ClawsSlash"]=true, ["ClawsSpinningSlash"]=true, ["ClawsSuperSlash"]=true, ["ClawsUpperSlash"]=true,
-    ["CompositeScytheDoubleSlash"]=true, ["CompositeScytheHeavySlash"]=true, ["CompositeScytheLowSlash"]=true, ["CompositeScytheSlash"]=true, ["CompositeScytheSpinningSlash"]=true, ["CompositeScytheSuperSlash"]=true,
-    ["CompositeScytheUpperSlash"]=true, ["CompositeSpearDoubleSlash"]=true, ["CompositeSpearHeavySlash"]=true, ["CompositeSpearLowSlash"]=true, ["CompositeSpearSlash"]=true, ["CompositeSpearSpinningSlash"]=true,
-    ["CompositeSpearStartStance-Right"]=true, ["CompositeSpearSuperSlash"]=true, ["CompositeSpearUpperSlash"]=true, ["CompositeStaffStartStance-Right"]=true, ["CompositeStaffSuperSlash"]=true, ["CompositeSwordDoubleSlash"]=true,
-    ["CompositeSwordHeavySlash"]=true, ["CompositeSwordLowSlash"]=true, ["CompositeSwordSlash"]=true, ["CompositeSwordSpinningSlash"]=true, ["CompositeSwordSuperSlash"]=true, ["CompositeSwordUpperSlash"]=true,
-    ["CrescentKnivesSuperSlash"]=true, ["CudgelSuperSlash"]=true, ["DaggersDoubleSlash"]=true, ["DaggersHeavySlash"]=true, ["DaggersSlash"]=true, ["DaggersSpinningSlash"]=true,
-    ["DaggersSuperSlash"]=true, ["DaggersUpperSlash"]=true, ["DodgeKick"]=true, ["DodgeReverseKick"]=true, ["DoubleJumpKick"]=true, ["DoublePunch"]=true,
-    ["DoubleScytheDoubleSlash"]=true, ["DoubleScytheHeavySlash"]=true, ["DoubleScytheLowSlash"]=true, ["DoubleScytheSlash"]=true, ["DoubleScytheSpinningSlash"]=true, ["DoubleScytheSuperSlash"]=true,
-    ["DoubleScytheUpperSlash"]=true, ["DoubleSweep"]=true, ["EarthStrikePlayer"]=true, ["ElbowStrike"]=true, ["ElectroBatonsHeavySlash"]=true, ["ElectroBatonsSuperSlash"]=true,
-    ["ElectroHammersSuperSlash"]=true, ["FansDoubleSlash"]=true, ["FansHeavySlash"]=true, ["FansLowSlash"]=true, ["FansSlash"]=true, ["FansSpinningSlash"]=true,
-    ["FansSuperSlash"]=true, ["FansUpperSlash"]=true, ["FireBatonsHeavySlash"]=true, ["FireBatonsSpinningSlash"]=true, ["FireBatonsSuperSlash"]=true, ["FirePillarPlayer"]=true,
-    ["FireSplashPlayer"]=true, ["FlowerRootStunPlayer"]=true, ["ForwardRoll"]=true, ["FrontFlip"]=true, ["FrontJumpKick"]=true, ["FrontKick"]=true,
-    ["GiantSwordDoubleSlash"]=true, ["GiantSwordHeavySlash"]=true, ["GiantSwordLowSlash"]=true, ["GiantSwordSlash"]=true, ["GiantSwordSpinningSlash"]=true, ["GiantSwordSuperSlash"]=true,
-    ["GiantSwordUpperSlash"]=true, ["GlaiveDoubleSlash"]=true, ["GlaiveHeavySlash"]=true, ["GlaiveLowSlash"]=true, ["GlaiveSlash"]=true, ["GlaiveSpinningSlash"]=true,
-    ["GlaiveSuperSlash"]=true, ["GlaiveUpperSlash"]=true, ["HeavyPunch"]=true, ["HighKick"]=true, ["HighKneeUp"]=true, ["HighPunch"]=true,
-    ["HunterClawsDoubleSlash"]=true, ["HunterClawsHeavySlash"]=true, ["HunterClawsLowSlash"]=true, ["HunterClawsSlash"]=true, ["HunterClawsSpinningSlash"]=true, ["HunterClawsSuperSlash"]=true,
-    ["HunterClawsUpperSlash"]=true, ["HunterFly_150"]=true, ["HunterFly_200"]=true, ["HunterFly_300"]=true, ["HunterFly_370"]=true, ["InvisibilityCloakPlayer"]=true,
-    ["JumpUp"]=true, ["KaliHitShroutStart"]=true, ["KatanaDoubleSlash"]=true, ["KatanaHeavySlash"]=true, ["KatanaLowSlash"]=true, ["KatanaSlash"]=true,
-    ["KatanaSpinningSlash"]=true, ["KatanaSuperSlash"]=true, ["KatanaUpperSlash"]=true, ["KatarsHeavyPunch"]=true, ["KatarsHighPunch"]=true, ["KatarsLowPunch"]=true,
-    ["KatarsSpinningPunch"]=true, ["KatarsSuperSlash"]=true, ["KatarsUpperCut"]=true, ["KerisSuperSlash"]=true, ["KnivesDoubleSlash"]=true, ["KnivesHeavySlash"]=true,
-    ["KnivesLowSlash"]=true, ["KnivesSlash"]=true, ["KnivesSpinningSlash"]=true, ["KnivesSuperSlash"]=true, ["KnivesUpperSlash"]=true, ["KnobsticksSuperSlash"]=true,
-    ["KnucklesHeavyPunch"]=true, ["KnucklesHighPunch"]=true, ["KnucklesLowPunch"]=true, ["KnucklesSpinningPunch"]=true, ["KnucklesSuperSlash"]=true, ["KnucklesUpperCut"]=true,
-    ["KusarigamaDoubleSlash"]=true, ["KusarigamaHeavySlash"]=true, ["KusarigamaLowSlash"]=true, ["KusarigamaSlash"]=true, ["KusarigamaSpinningSlash"]=true, ["KusarigamaSuperSlash"]=true,
-    ["KusarigamaUpperSlash"]=true, ["LowKick"]=true, ["LowPunch"]=true, ["MacheteSuperSlash"]=true, ["MagariYariSuperSlash"]=true, ["MagicCardsPlayer"]=true,
-    ["MagicVolcanoPlayer"]=true, ["MassBombPlayer"]=true, ["MindThrowPlayerNormal"]=true, ["MonkKatarLowPunch"]=true, ["MonkKatarSuperSlash"]=true, ["MonkKatarsHighPunch"]=true,
-    ["MushroomPlayer"]=true, ["NaginataSuperSlash"]=true, ["NinjaSwordSuperSlash"]=true, ["NunchakuDoubleSlash"]=true, ["NunchakuHeavySlash"]=true, ["NunchakuLowSlash"]=true,
-    ["NunchakuSlash"]=true, ["NunchakuSpinningSlash"]=true, ["NunchakuStartStance-Right"]=true, ["NunchakuSuperSlash"]=true, ["NunchakuUpperSlash"]=true, ["OneHandedSwordDoubleSlash"]=true,
-    ["OneHandedSwordHeavySlash"]=true, ["OneHandedSwordLowSlash"]=true, ["OneHandedSwordSlash"]=true, ["OneHandedSwordSpinningSlash"]=true, ["OneHandedSwordSuperSlash"]=true, ["OneHandedSwordUpperSlash"]=true,
-    ["PowerFistsDoubleSlash"]=true, ["PowerFistsHeavyPunch"]=true, ["PowerFistsHighPunch"]=true, ["PowerFistsLowPunch"]=true, ["PowerFistsSpinningPunch"]=true, ["PowerFistsSuperSlash"]=true,
-    ["PowerFistsUpperCut"]=true, ["RangedCircularSawPlayer"]=true, ["RangedHeavyPlayer"]=true, ["RangedHeavyWeapon"]=true, ["RangedKunaiPlayer"]=true, ["RangedNeedlesPlayer"]=true,
-    ["RangedShurikenPlayer"]=true, ["ReverseJumpKick"]=true, ["RifleDoubleSlash"]=true, ["RifleHeavySlash"]=true, ["RifleLowSlash"]=true, ["RifleSlash"]=true,
-    ["RifleSpinningSlash"]=true, ["RifleStartStance-Right"]=true, ["RifleUpperSlash"]=true, ["RootStunPlayer"]=true, ["SaiDoubleSpit"]=true, ["SaiDoubleSuperSpit"]=true,
-    ["SaiHeavySpit"]=true, ["SaiLowSpit"]=true, ["SaiSpinningSpit"]=true, ["SaiSpit"]=true, ["SaiUpperSpit"]=true, ["ScytheStartStance-Right"]=true,
-    ["ScytheSuperSlash"]=true, ["ShadowCloakPlayer"]=true, ["ShadowHelpStart"]=true, ["ShockerClawsSuperSlash"]=true, ["ShogunDoubleSlash"]=true, ["ShogunSuperSlash"]=true,
-    ["ShortJumpKick"]=true, ["ShortUpwardElbowStrike"]=true, ["ShuanGouSuperSlash"]=true, ["SicklesDoubleSlash"]=true, ["SicklesHeavySlash"]=true, ["SicklesLowSlash"]=true,
-    ["SicklesSlash"]=true, ["SicklesSpinningSlash"]=true, ["SicklesSuperSlash"]=true, ["SicklesUpperSlash"]=true, ["SilverGlaiveSuperSlash"]=true, ["SpearDoubleSlash"]=true,
-    ["SpearHeavySlash"]=true, ["SpearLowSlash"]=true, ["SpearSlash"]=true, ["SpearSpinningSlash"]=true, ["SpearStartStance-Right"]=true, ["SpearSuperSlash"]=true,
-    ["SpearUpperSlash"]=true, ["SpinningPunch"]=true, ["StaffDoubleSlash"]=true, ["StaffHeavySlash"]=true, ["StaffLowSlash"]=true, ["StaffSlash"]=true,
-    ["StaffSpinningSlash"]=true, ["StaffStartStance-Right"]=true, ["StaffSuperSlash"]=true, ["StaffUpperSlash"]=true, ["SteelClawsSuperSlash"]=true, ["SuckerKick"]=true,
-    ["Sweep"]=true, ["SwordsDoubleSlash"]=true, ["SwordsHeavySlash"]=true, ["SwordsLowSlash"]=true, ["SwordsSlash"]=true, ["SwordsSpinningSlash"]=true,
-    ["SwordsSuperSlash"]=true, ["SwordsUpperSlash"]=true, ["ThrowForward"]=true, ["ThrowForwardProfile"]=true, ["ThrowLegPush"]=true, ["ThrowLegPushProfile"]=true,
-    ["ThrowSuplex"]=true, ["ThrowSuplexProfile"]=true, ["ThrowThroughTheBack"]=true, ["ThrowThroughTheBackProfile"]=true, ["TonfaDoubleSlash"]=true, ["TonfaHeavySlash"]=true,
-    ["TonfaLowSlash"]=true, ["TonfaSlash"]=true, ["TonfaSpinningSlash"]=true, ["TonfaSuperSlash"]=true, ["TonfaUpperSlash"]=true, ["TridentStartStance-Right"]=true,
-    ["TridentSuperSpit"]=true, ["TwoFootJumpKick"]=true, ["TwoHandedBluntSuperSlash"]=true, ["TwoHandedBluntUpperSlash"]=true, ["TwoHandedDoubleSlash"]=true, ["TwoHandedHeavySlash"]=true,
-    ["TwoHandedLowSlash"]=true, ["TwoHandedSlash"]=true, ["TwoHandedSpinningSlash"]=true, ["TwoHandedSuperSlash"]=true, ["TwoHandedUpperSlash"]=true, ["UpperCut"]=true,
-    ["WallJump_100"]=true, ["WallJump_100_PVP"]=true, ["WallJump_200"]=true, ["WallJump_200_PVP"]=true, ["WallJump_250"]=true, ["WallJump_250_PVP"]=true,
-    ["WallJump_50"]=true, ["WallJump_50_PVP"]=true, ["WallRunUp"]=true, ["WandererStaffSuperSlash"]=true, ["WaspFly_150"]=true, ["WaspFly_150_PVP"]=true,
-    ["WaspFly_200"]=true, ["WaspFly_200_PVP"]=true, ["WaspFly_300"]=true, ["WaspFly_300_PVP"]=true, ["WaspFly_370"]=true, ["WaspFly_370_PVP"]=true,
-}
-
--- The behavior rule below is registered with every_fight = true, so the engine
--- runs it in every offline fight it allows: campaign, bosses, duels, Underworld,
--- ascension, periodic events, and other mods' fights such as the Training Room.
--- The prepare gate below only skips the story tutorial. The engine itself never
--- runs behavior rules in Versus, the dojo, or title-screen sparring; grunts in
--- those places come from the "Replace all male grunts" mode instead.
-
 local PRIO_GRUNT = 1
 local PRIO_CRIT = 2
 local PRIO_COMBO = 3
@@ -418,7 +314,7 @@ end
 sf2.battles.on_prepare(function(fight)
     if fight.preview then return end
     next_fight = nil
-    if not fight.tutorial then
+    if not fight.tutorial and character.is_selected() then
         next_fight = { id = fight.id }
     end
 end)
@@ -437,7 +333,7 @@ sf2.battles.register {
             behavior = {
                 on_fight_begin = function()
                     stop_active_sound()
-                    active_fight, next_fight = next_fight, nil
+                    active_fight, next_fight = character.is_selected() and next_fight or nil, nil
                     fight_counter = fight_counter + 1
                     round_counter = 0
                     round_active = false
@@ -463,7 +359,7 @@ sf2.battles.register {
                 end,
 
                 on_tick = function(_, _, event)
-                    if event and event.frame then
+                    if active_fight and event and event.frame then
                         subtitles.on_tick(event.frame)
                     end
                 end,
@@ -478,9 +374,6 @@ sf2.battles.register {
                     end
                     local anim = event.animation_name
                     if not anim then return end
-                    if mode == "replace" and native_voiced_moves[anim] then
-                        return
-                    end
 
                     local frame = event.frame or 0
                     if heavy_attack_moves[anim] then

@@ -1,4 +1,5 @@
 local sf2 = require("sf2")
+local warrior_id = "authored_character"
 local label = "character.vergil:localization/fighter"
 local display_name = sf2.text.get(label)
 local empty = sf2.assets.model("models/empty")
@@ -26,7 +27,7 @@ sf2.battles.register {
     fights = {{
         rounds = 1,
         opponents = {{
-            id = "authored_character",
+            id = warrior_id,
             level = 1,
             fighter = "core:warrior-templates/man_kungfu",
             first_name = label,
@@ -41,4 +42,9 @@ sf2.battles.register {
     }},
 }
 
-return {}
+return {
+    is_selected = function()
+        return type(sf2.profile.character) == "function"
+            and sf2.profile.character() == sf2.mod.id .. ":warriors/" .. warrior_id
+    end,
+}

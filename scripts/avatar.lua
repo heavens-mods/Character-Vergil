@@ -1,16 +1,46 @@
 local sf2 = require("sf2")
+local character = require("character")
 
--- Vergil's face on the fight HUD. The player's round portrait is drawn from
--- the built-in hero portrait (core:ui/users/avatar_hero, a 1024x1024
--- circle-masked sprite at 200 pixels per unit), so this replaces that sprite
--- with a Vergil portrait built to the same profile - the whole photo inside
--- the circle, corners trimmed by the round mask - and it lands in the round
--- slot at exactly the original size. The swap needs the core dependency the
--- mod already declares, applies everywhere the hero portrait is drawn, and
--- reverts when the mod is disabled.
+if type(sf2.profile.character) ~= "function" or type(sf2.profile.set_avatar) ~= "function" then
+    return {}
+end
+
+-- shortcut: the profile API only accepts core portrait names. Use the dormant
+-- Nova art slot until the API can select a mod-owned sprite directly.
+local portrait = "character_nova"
+local vergil = { avatar = portrait, name = sf2.text.get("fighter") }
+local shadow = { avatar = "avatar_hero" }
+
 sf2.assets.replace {
-    target = "core:ui/users/avatar_hero",
+    target = "core:ui/users/" .. portrait,
     replacement = sf2.assets.sprite("sprites/vergil_portrait"),
 }
+
+sf2.state.register { version = 1, fields = { vergil_avatar_applied = false } }
+
+local last_synced
+
+local function sync_avatar()
+    local selected = character.is_selected()
+    if selected == last_synced then return end
+
+    local previously_applied = sf2.state.get("vergil_avatar_applied") == true
+    if selected or previously_applied then
+        if not sf2.profile.set_avatar(selected and vergil or shadow) then return end
+        if selected ~= previously_applied then
+            sf2.state.set { vergil_avatar_applied = selected }
+        end
+    end
+    last_synced = selected
+end
+
+sf2.story.on("session", function()
+    last_synced = nil
+    sync_avatar()
+end)
+
+sf2.story.on("scene_enter", function(event)
+    if event.scene ~= "fight" then sync_avatar() end
+end)
 
 return {}
