@@ -1,5 +1,6 @@
 title = "Vergil"
 fighter = "Vergil"
+setting.vergil_portrait_resolution = "Rezoluția portretului"
 setting.vergil_voice = "Replicile de luptă ale lui Vergil"
 setting.vergil_voice_description = "Redă replicile în engleză ale lui Vergil la lovituri critice, combo-uri 5–10, victorii și înfrângeri."
 setting.vergil_grunts = "Strigăte de atac și lovitură Vergil"

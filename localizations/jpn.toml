@@ -1,5 +1,6 @@
 title = "バージル"
 fighter = "バージル"
+setting.vergil_portrait_resolution = "ポートレートの解像度"
 setting.vergil_voice = "バージル戦闘セリフ"
 setting.vergil_voice_description = "クリティカル、5〜10コンボ、勝利・敗北時にバージルの英語ボイスを再生します。"
 setting.vergil_grunts = "バージル攻撃・被弾掛け声"

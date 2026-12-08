@@ -1,5 +1,6 @@
 title = "Vergil"
 fighter = "Vergil"
+setting.vergil_portrait_resolution = "Portre çözünürlüğü"
 setting.vergil_voice = "Vergil dövüş replikleri"
 setting.vergil_voice_description = "Kritik vuruşlarda, 5–10 kombolarda, zaferlerde ve yenilgilerde Vergil'ın İngilizce repliklerini çalar."
 setting.vergil_grunts = "Vergil saldırı ve darbe sesleri"

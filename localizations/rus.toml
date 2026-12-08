@@ -1,5 +1,6 @@
 title = "Вергилий"
 fighter = "Вергилий"
+setting.vergil_portrait_resolution = "Разрешение портрета"
 setting.vergil_voice = "Боевые реплики Вергилия"
 setting.vergil_voice_description = "Озвучивать критические удары, комбо 5–10, победы и поражения английскими фразами Вергилия."
 setting.vergil_grunts = "Выдохи и удары Вергилия"

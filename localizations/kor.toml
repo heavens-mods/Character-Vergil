@@ -1,5 +1,6 @@
 title = "버질"
 fighter = "버질"
+setting.vergil_portrait_resolution = "초상화 해상도"
 setting.vergil_voice = "버질 전투 대사"
 setting.vergil_voice_description = "치명타, 5~10 콤보, 승리 및 패배 시 버질의 영어 음성을 재생합니다."
 setting.vergil_grunts = "버질 공격 및 피격 기합"

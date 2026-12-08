@@ -1,5 +1,6 @@
 title = "维吉尔"
 fighter = "维吉尔"
+setting.vergil_portrait_resolution = "头像分辨率"
 setting.vergil_voice = "维吉尔战斗台词"
 setting.vergil_voice_description = "在暴击、5至10连击、胜利和战败时播放维吉尔的英文战斗语音。"
 setting.vergil_grunts = "维吉尔攻击与受击呼喝"

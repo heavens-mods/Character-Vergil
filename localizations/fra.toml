@@ -1,5 +1,6 @@
 title = "Vergil"
 fighter = "Vergil"
+setting.vergil_portrait_resolution = "Résolution du portrait"
 setting.vergil_voice = "Répliques de combat de Vergil"
 setting.vergil_voice_description = "Joue les répliques anglaises de Vergil lors des coups critiques, combos 5 à 10, victoires et défaites."
 setting.vergil_grunts = "Cris d'attaque et d'impact de Vergil"

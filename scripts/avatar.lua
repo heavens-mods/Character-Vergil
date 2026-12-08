@@ -11,9 +11,21 @@ local portrait = "character_nova"
 local vergil = { avatar = portrait, name = sf2.text.get("fighter") }
 local shadow = { avatar = "avatar_hero" }
 
+local resolution = sf2.settings.choice {
+    id = "vergil_portrait_resolution",
+    label = sf2.text.get("setting.vergil_portrait_resolution"),
+    choices = {
+        { id = "512", label = "512 × 512" },
+        { id = "1024", label = "1024 × 1024" },
+    },
+    default = "512",
+    restart = true,
+}
+
+local sprite = sf2.settings.get(resolution) == "1024" and "sprites/vergil_portrait_hd" or "sprites/vergil_portrait"
 sf2.assets.replace {
     target = "core:ui/users/" .. portrait,
-    replacement = sf2.assets.sprite("sprites/vergil_portrait"),
+    replacement = sf2.assets.sprite(sprite),
 }
 
 sf2.state.register { version = 1, fields = { vergil_avatar_applied = false } }

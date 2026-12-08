@@ -1,5 +1,6 @@
 title = "Vergil"
 fighter = "Vergil"
+setting.vergil_portrait_resolution = "Portrait resolution"
 setting.vergil_voice = "Vergil combat quotes"
 setting.vergil_voice_description = "Play Vergil's English voice lines on critical hits, combos 5 to 10, victories, and defeats."
 setting.vergil_grunts = "Vergil attack & hit grunts"

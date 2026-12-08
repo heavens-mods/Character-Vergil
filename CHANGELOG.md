@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1+dev.4
+
+- Added a portrait resolution setting with 512 × 512 as the default and 1024 × 1024 as an option.
+
 ## 1.0.1+dev.3
 
 - Restored finer HUD portrait detail with a 512 × 512 export from the original artwork.
