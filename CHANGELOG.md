@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1+dev.3
+
+- Restored finer HUD portrait detail with a 512 × 512 export from the original artwork.
+
 ## 1.0.1+dev.2
 
 - Reduced Vergil's mesh from 5,080 to 2,715 triangles while preserving the face mesh and animated coat tails.
