@@ -24,6 +24,8 @@ Vergil's portrait, name, and combat voice follow the selected look. Choosing ano
 
 Open **Options → Mod settings → Vergil**. For phones, start with the default **512 X 512** portrait. Choose **1024 X 1024** for a sharper portrait and restart Eclipse to apply it.
 
+**All switches → All off** turns off combat quotes, subtitles, grunts, and the Vergil soundtrack. Your track selections are kept for when you switch the soundtrack back on.
+
 | Setting | Options |
 | --- | --- |
 | **Portrait resolution** | **512 X 512** by default. **1024 X 1024** uses the full-resolution artwork. Both draw at the same size in the HUD. |

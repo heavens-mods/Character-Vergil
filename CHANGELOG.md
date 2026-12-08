@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2+dev.3
+
+- **All off** now disables Vergil's combat grunts and returns fights to the game's soundtrack. Track preferences are saved for when the soundtrack is enabled again.
+
 ## 1.0.2+dev.2
 
 - Added **Random every fight**, which picks one installed track when a fight starts and keeps it through every round.

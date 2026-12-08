@@ -18,7 +18,7 @@ local slots = {
 local original = { id = "original", label = sf2.text.get("setting.vergil_music_original") }
 local choices = { original }
 local clips, settings = {}, {}
-local music_mode
+local music_enabled, music_mode
 for _, track in ipairs(tracks) do
     local path = "audio/music/" .. track.id
     if sf2.assets.exists(path) then
@@ -29,6 +29,12 @@ end
 
 if #choices > 1 then
     local group = sf2.text.get("setting.vergil_music")
+    music_enabled = sf2.settings.toggle {
+        id = "vergil_music_enabled",
+        label = sf2.text.get("setting.vergil_music_enabled"),
+        group = group,
+        default = true,
+    }
     music_mode = sf2.settings.choice {
         id = "vergil_music_mode",
         label = sf2.text.get("setting.vergil_music_mode"),
@@ -76,7 +82,7 @@ end
 local function start(slot)
     stop()
     local setting = settings[slot]
-    if not setting then return end
+    if not setting or not sf2.settings.get(music_enabled) then return end
     local mode = sf2.settings.get(music_mode)
     if mode == "original" then return end
 
@@ -92,9 +98,13 @@ local function start(slot)
     if playing then sf2.audio.set_game_volume { music = 0 } end
 end
 
+local function on_tick(frame)
+    if playing and frame % 30 == 0 and not sf2.settings.get(music_enabled) then stop() end
+end
+
 sf2.story.on("scene_enter", function(event)
     if event.scene ~= "fight" then stop() end
 end)
 sf2.story.on("raid_map_enter", stop)
 
-return { category = category, start = start, stop = stop }
+return { category = category, start = start, stop = stop, on_tick = on_tick }

@@ -10,15 +10,11 @@ local voice_enabled = sf2.settings.toggle {
     default = true,
 }
 
-local grunts_mode = sf2.settings.choice {
+local grunts_enabled = sf2.settings.toggle {
     id = "vergil_grunts",
     label = sf2.text.get("setting.vergil_grunts"),
     description = sf2.text.get("setting.vergil_grunts_description"),
-    choices = {
-        { id = "player",  label = sf2.text.get("setting.vergil_grunts_player") },
-        { id = "off",     label = sf2.text.get("setting.vergil_grunts_off") },
-    },
-    default = "player",
+    default = true,
 }
 
 local voice_volume = sf2.settings.choice {
@@ -320,6 +316,7 @@ sf2.battles.register {
                 on_tick = function(_, _, event)
                     if active_fight and event and event.frame then
                         frame_now = event.frame
+                        music.on_tick(frame_now)
                         subtitles.on_tick(frame_now)
                     end
                 end,
@@ -328,8 +325,7 @@ sf2.battles.register {
                     if not round_active or round_result_spoken or not event or event.target ~= "self" then
                         return
                     end
-                    local mode = sf2.settings.get(grunts_mode)
-                    if mode == "off" then
+                    if not sf2.settings.get(grunts_enabled) then
                         return
                     end
                     local anim = event.animation_name
@@ -433,8 +429,8 @@ sf2.battles.register {
                         return
                     end
 
-                    local mode = sf2.settings.get(grunts_mode)
-                    if mode ~= "off" and event and type(event.damage) == "number" and event.damage > 0 then
+                    if event and type(event.damage) == "number" and event.damage > 0
+                        and sf2.settings.get(grunts_enabled) then
                         if (frame_now - last_hit_grunt_frame) >= HIT_GRUNT_COOLDOWN_FRAMES then
                             if emit_clip(hit_clips, "grunt_hit", PRIO_GRUNT, frame_now, false) then
                                 last_hit_grunt_frame = frame_now
