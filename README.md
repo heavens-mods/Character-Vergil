@@ -8,7 +8,9 @@ Play as Vergil from *Devil May Cry 5* in Project Eclipse. The Son of Sparda brin
   <img src="https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-anime.png" width="300" alt="Vergil holding Yamato overhead">
 </p>
 
-![Vergil in unarmed stance, katana stance, and a front kick](https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-model-preview.png)
+![Vergil 1.0.2 in unarmed stance, katana stance, and a high kick](https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-model-preview.png)
+
+**Version 1.0.2** reduces the model to **1,287 vertices and 1,986 triangles**, with fuller arms and legs and rounder hands. The left wrist moves smoothly in the unarmed stance, and the knees follow Eclipse’s kick animations more closely. The face, hair, and animated coat tails are preserved. [Full changelog](https://github.com/heavens-mods/Character-Vergil/blob/main/CHANGELOG.md)
 
 ## Install or update
 
@@ -38,9 +40,7 @@ Vergil's voice and subtitles play in supported offline fights, including Campaig
 
 ### Fight music
 
-The **1.0.2+dev.4** local test build uses full-length versions of all five themes. For source builds, add your own Ogg Vorbis copies using the filenames below.
-
-When soundtrack files are installed, **Options → Mod settings → Vergil → Fight music** lets you choose any installed track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
+Fight music is optional. Add your own Ogg Vorbis copies using the filenames below and restart Eclipse. **Options → Mod settings → Vergil → Fight music** then lets you choose an installed track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
 
 **Music mode** defaults to **By fight type**. Choose **Random every fight** to pick one installed track at the start of each fight and keep it through all rounds. Choose **Original game music** to use the normal soundtrack across all fights.
 
@@ -52,7 +52,7 @@ When soundtrack files are installed, **Options → Mod settings → Vergil → F
 | Offline Underworld | Vergil Battle Theme 2 | `vergil_battle_2.ogg` |
 | Late DE128 Underworld bosses | Vergil Battle Theme 3 | `vergil_battle_3.ogg` |
 
-Add your Ogg Vorbis files to that folder in the installed mod and restart Eclipse to make them available. A category whose default track is missing starts with the game's music.
+A category whose default track is missing uses the game's music.
 
 ## Credits
 
