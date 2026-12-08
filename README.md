@@ -40,7 +40,7 @@ Vergil's voice and subtitles play in supported offline fights, including Campaig
 
 ### Fight music
 
-Fight music is optional. Add your own Ogg Vorbis copies using the filenames below and restart Eclipse. **Options → Mod settings → Vergil → Fight music** then lets you choose an installed track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
+Vergil comes with five full-length fight themes. Open **Options → Mod settings → Vergil → Fight music** to choose a track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
 
 **Music mode** defaults to **By fight type**. Choose **Random every fight** to pick one installed track at the start of each fight and keep it through all rounds. Choose **Original game music** to use the normal soundtrack across all fights.
 

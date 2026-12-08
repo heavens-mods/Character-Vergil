@@ -5,7 +5,7 @@
 - Reduced the model from **2,715 to 1,986 triangles (27%)** and **1,680 to 1,287 vertices (23%)**. Kept the face, hair, and animated coat tails.
 - Refined the silhouette with fuller arms and legs, tapered cuffs, and rounder hands. Fixed the left wrist snapping during the unarmed idle animation.
 - Matched the leg rig to Eclipse’s kick animations to reduce unnatural knee bends. Adjusted the trousers and boots to follow the new leg proportions.
-- Added optional fight music with separate settings for regular fights, campaign bosses, the Titan finale, and offline Underworld. Choose **By fight type**, **Random every fight**, or **Original game music**. See the README for the five supported tracks and their filenames.
+- Included five full-length fight themes: **Bury the Light**, **The Duel**, and **Vergil Battle Themes 1–3**. Choose **By fight type**, **Random every fight**, or **Original game music** in the mod settings.
 - **All off** now disables Vergil's combat grunts and restores the game's soundtrack, while keeping your track selections.
 
 ## 1.0.1
