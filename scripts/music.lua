@@ -15,8 +15,10 @@ local slots = {
     { id = "underworld_bosses", default = "vergil_battle_3" },
 }
 
-local choices = { { id = "original", label = sf2.text.get("setting.vergil_music_original") } }
+local original = { id = "original", label = sf2.text.get("setting.vergil_music_original") }
+local choices = { original }
 local clips, settings = {}, {}
+local music_mode
 for _, track in ipairs(tracks) do
     local path = "audio/music/" .. track.id
     if sf2.assets.exists(path) then
@@ -27,6 +29,18 @@ end
 
 if #choices > 1 then
     local group = sf2.text.get("setting.vergil_music")
+    music_mode = sf2.settings.choice {
+        id = "vergil_music_mode",
+        label = sf2.text.get("setting.vergil_music_mode"),
+        group = group,
+        choices = {
+            { id = "categories", label = sf2.text.get("setting.vergil_music_categories") },
+            { id = "random", label = sf2.text.get("setting.vergil_music_random") },
+            original,
+        },
+        default = "categories",
+    }
+
     for _, slot in ipairs(slots) do
         local id = "vergil_music_" .. slot.id
         settings[slot.id] = sf2.settings.choice {
@@ -63,7 +77,16 @@ local function start(slot)
     stop()
     local setting = settings[slot]
     if not setting then return end
-    local clip = clips[sf2.settings.get(setting)]
+    local mode = sf2.settings.get(music_mode)
+    if mode == "original" then return end
+
+    local track_id
+    if mode == "random" then
+        track_id = choices[math.random(2, #choices)].id
+    else
+        track_id = sf2.settings.get(setting)
+    end
+    local clip = clips[track_id]
     if not clip then return end
     playing = sf2.audio.try_play(clip, { clock = "game", loop = true, volume = 0.4 })
     if playing then sf2.audio.set_game_volume { music = 0 } end

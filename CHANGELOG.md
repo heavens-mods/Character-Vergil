@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2+dev.2
+
+- Added **Random every fight**, which picks one installed track when a fight starts and keeps it through every round.
+- Added a music mode that restores the game's soundtrack across every fight type.
+
 ## 1.0.2+dev.1
 
 - Added optional fight music for Vergil with separate track choices for regular fights, campaign bosses, the Titan finale, and two offline Underworld categories.

@@ -38,6 +38,8 @@ Vergil's voice and subtitles play in supported offline fights, including Campaig
 
 When soundtrack files are installed, **Options → Mod settings → Vergil → Fight music** lets you choose any installed track or **Original game music** for each category. Your choice applies from the next supported offline fight as Vergil.
 
+**Music mode** defaults to **By fight type**. Choose **Random every fight** to pick one installed track at the start of each fight and keep it through all rounds. Choose **Original game music** to use the normal soundtrack across all fights.
+
 | Fight | Default track | File under `assets/audio/music/` |
 | --- | --- | --- |
 | Regular fights, including tournaments and duels | Vergil Battle 1 | `vergil_battle_1.ogg` |
