@@ -29,7 +29,9 @@
     "Athletic V-taper sculpt applied (broad shoulders & chest, corseted waist, defined arms & legs), with palms baked into Yamato katana-grip fists.",
     "The original FACE surface is bound to the NHead-to-NTop frame. The mobile mesh preserves all face vertices and triangles.",
     "Leg rig uses 60-unit thighs, 60-unit shins and 11-unit hip offsets to follow native kicks.",
-    "Rounded glove silhouettes and adjusted left wrist rest roll to remove a snap in the unarmed stance."
+    "Rounded glove silhouettes and adjusted left wrist rest roll to remove a snap in the unarmed stance.",
+    "Collapsed internal mesh edges across stock poses, preserving elbow detail and the hand and leg topology. Adjusted the visible soles to meet the native foot contour more closely.",
+    "Added support vertices around both knees and softly blended the thigh and shin skin weights to round the bend."
   ],
   "repaired_vertices": 0,
   "warrior": "character.vergil:warriors/authored_character",
@@ -194,50 +196,50 @@
     {
       "name": "VergilCoat",
       "source_vertices": 2920,
-      "vertices": 258,
-      "triangles": 448,
+      "vertices": 189,
+      "triangles": 345,
       "specks_removed": 0
     },
     {
       "name": "VergilVestGloves",
       "source_vertices": 1293,
-      "vertices": 108,
-      "triangles": 141,
+      "vertices": 73,
+      "triangles": 95,
       "specks_removed": 0
     },
     {
       "name": "VergilCoatTatters",
       "source_vertices": 327,
-      "vertices": 80,
-      "triangles": 94,
+      "vertices": 66,
+      "triangles": 80,
       "specks_removed": 0
     },
     {
       "name": "VergilPants",
       "source_vertices": 2390,
-      "vertices": 101,
-      "triangles": 124,
+      "vertices": 129,
+      "triangles": 180,
       "specks_removed": 0
     },
     {
       "name": "VergilFace",
       "source_vertices": 2668,
-      "vertices": 271,
-      "triangles": 478,
+      "vertices": 149,
+      "triangles": 272,
       "specks_removed": 11
     },
     {
       "name": "VergilBodySkin",
       "source_vertices": 856,
-      "vertices": 46,
-      "triangles": 62,
+      "vertices": 25,
+      "triangles": 35,
       "specks_removed": 0
     },
     {
       "name": "VergilHair",
       "source_vertices": 5866,
-      "vertices": 250,
-      "triangles": 383,
+      "vertices": 138,
+      "triangles": 225,
       "specks_removed": 0
     },
     {
@@ -255,7 +257,7 @@
       "specks_removed": 0
     }
   ],
-  "max_vertices": 1287,
+  "max_vertices": 942,
   "rig_sha256": "fef4d62f378c6eeb75ddea05a58899719ffa6b9f7fe4b46430c74e6ba1324dc0",
   "combat": "core unarmed defaults",
   "renderer": "planar weighted side-view silhouette on a proportioned visual rig",

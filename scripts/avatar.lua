@@ -1,15 +1,12 @@
 local sf2 = require("sf2")
-local character = require("character")
 
-if type(sf2.profile.character) ~= "function" or type(sf2.profile.set_avatar) ~= "function" then
-    return {}
-end
-
--- shortcut: the profile API only accepts core portrait names. Use the dormant
--- Nova art slot until the API can select a mod-owned sprite directly.
-local portrait = "character_nova"
-local vergil = { avatar = portrait, name = sf2.text.get("fighter") }
-local shadow = { avatar = "avatar_hero" }
+local portrait_and_name = sf2.settings.toggle {
+    id = "vergil_portrait_and_name",
+    label = sf2.text.get("setting.vergil_portrait_and_name"),
+    description = sf2.text.get("setting.vergil_portrait_and_name_description"),
+    default = true,
+    restart = true,
+}
 
 local resolution = sf2.settings.choice {
     id = "vergil_portrait_resolution",
@@ -22,37 +19,65 @@ local resolution = sf2.settings.choice {
     restart = true,
 }
 
-local sprite = sf2.settings.get(resolution) == "1024" and "sprites/vergil_portrait_hd" or "sprites/vergil_portrait"
-sf2.assets.replace {
-    target = "core:ui/users/" .. portrait,
-    replacement = sf2.assets.sprite(sprite),
-}
+if sf2.settings.get(portrait_and_name) then
+    local sprite = sf2.settings.get(resolution) == "1024" and "sprites/vergil_portrait_hd" or "sprites/vergil_portrait"
+    sf2.assets.replace {
+        target = "core:ui/users/avatar_hero",
+        replacement = sf2.assets.sprite(sprite),
+    }
 
-sf2.state.register { version = 1, fields = { vergil_avatar_applied = false } }
-
-local last_synced
-
-local function sync_avatar()
-    local selected = character.is_selected()
-    if selected == last_synced then return end
-
-    local previously_applied = sf2.state.get("vergil_avatar_applied") == true
-    if selected or previously_applied then
-        if not sf2.profile.set_avatar(selected and vergil or shadow) then return end
-        if selected ~= previously_applied then
-            sf2.state.set { vergil_avatar_applied = selected }
+    if sf2.text
+        and type(sf2.text.patch) == "function"
+        and type(sf2.text.languages) == "function"
+        and type(sf2.text.read) == "function"
+    then
+        local name_handle = sf2.text.get("fighter")
+        for _, language in ipairs(sf2.text.languages()) do
+            local value = sf2.text.read(name_handle, language)
+            if type(value) ~= "string" or value == "" then
+                value = sf2.text.read(name_handle, "eng")
+            end
+            if type(value) == "string" and value ~= "" then
+                sf2.text.patch {
+                    target = "core:localization/NAME_SHADOW",
+                    language = language,
+                    value = value,
+                }
+            end
         end
     end
-    last_synced = selected
 end
 
-sf2.story.on("session", function()
-    -- The profile can be read here, but persist the portrait after a screen opens.
-    last_synced = nil
-end)
+-- Legacy save migration: earlier versions wrote character_nova and this mod's
+-- localization key into the save via sf2.profile.set_avatar, leaving an
+-- unresolved key if the mod was later disabled. Reset any previously persisted
+-- override back to Shadow's built-in avatar/name once per save.
+sf2.state.register { version = 1, fields = { vergil_avatar_applied = false } }
 
-sf2.story.on("scene_enter", function(event)
-    if event.scene ~= "fight" then sync_avatar() end
-end)
+if type(sf2.profile.set_avatar) == "function" then
+    local migrated = false
+
+    local function migrate_legacy_avatar()
+        if migrated then return end
+        if sf2.state.get("vergil_avatar_applied") ~= true then
+            migrated = true
+            return
+        end
+        if not sf2.profile.set_avatar { avatar = "avatar_hero" } then return end
+        sf2.state.set { vergil_avatar_applied = false }
+        migrated = true
+    end
+
+    sf2.story.on("session", function()
+        -- The profile can be read here, but persist the reset after a screen opens.
+        migrated = false
+    end)
+
+    sf2.story.on("scene_enter", function(event)
+        if not event or event.scene ~= "fight" then
+            migrate_legacy_avatar()
+        end
+    end)
+end
 
 return {}

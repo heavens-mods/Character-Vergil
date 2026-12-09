@@ -70,41 +70,89 @@ local function category(fight)
     if fight.mode ~= "dojo" then return "fights" end
 end
 
-local playing
+local slot, random_track, requested_track, playing
+local attempts = 0
+local native_muted = false
 
-local function stop()
+local function mute_native(muted)
+    if native_muted == muted then return end
+    sf2.audio.set_game_volume { music = muted and 0 or 1 }
+    native_muted = muted
+end
+
+local function stop_playback()
     if not playing then return end
     sf2.audio.stop(playing)
-    sf2.audio.set_game_volume { music = 1 }
     playing = nil
 end
 
-local function start(slot)
-    stop()
+local function select_track()
     local setting = settings[slot]
     if not setting or not sf2.settings.get(music_enabled) then return end
     local mode = sf2.settings.get(music_mode)
-    if mode == "original" then return end
-
-    local track_id
     if mode == "random" then
-        track_id = choices[math.random(2, #choices)].id
-    else
-        track_id = sf2.settings.get(setting)
+        random_track = random_track or choices[math.random(2, #choices)].id
+        return random_track
+    elseif mode == "categories" then
+        return sf2.settings.get(setting)
     end
+end
+
+local function update()
+    local track_id = select_track()
+    if requested_track ~= track_id then
+        stop_playback()
+        requested_track, attempts = track_id, 0
+    elseif playing and not sf2.audio.is_playing(playing) then
+        stop_playback()
+    end
+
     local clip = clips[track_id]
-    if not clip then return end
-    playing = sf2.audio.try_play(clip, { clock = "game", loop = true, volume = 0.4 })
-    if playing then sf2.audio.set_game_volume { music = 0 } end
+    if not clip then
+        mute_native(false)
+        return
+    end
+    if playing or attempts == 2 then return end
+
+    local reason
+    playing, reason = sf2.audio.try_play(clip, { clock = "game", loop = true, volume = 0.4 })
+    mute_native(playing ~= nil)
+    if playing then
+        attempts = 0
+    else
+        attempts = attempts + 1
+        if attempts == 2 then
+            sf2.log.warn("Fight music could not play " .. track_id .. ": " .. tostring(reason))
+        end
+    end
+end
+
+local function stop()
+    stop_playback()
+    mute_native(false)
+    slot, random_track, requested_track, attempts = nil, nil, nil, 0
+end
+
+local function prepare(fight_slot)
+    stop()
+    slot = fight_slot
+    requested_track = select_track()
+    -- Eclipse can start native music before the fight scene callback.
+    mute_native(clips[requested_track] ~= nil)
 end
 
 local function on_tick(frame)
-    if playing and frame % 30 == 0 and not sf2.settings.get(music_enabled) then stop() end
+    if slot and frame % 30 == 0 then update() end
 end
 
 sf2.story.on("scene_enter", function(event)
-    if event.scene ~= "fight" then stop() end
+    if event.scene == "fight" then
+        update()
+    else
+        stop()
+    end
 end)
 sf2.story.on("raid_map_enter", stop)
+sf2.story.on("session", stop)
 
-return { category = category, start = start, stop = stop, on_tick = on_tick }
+return { category = category, prepare = prepare, start = update, stop = stop, on_tick = on_tick }

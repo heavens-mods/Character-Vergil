@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3
+
+- Reduced the model from **1,287 to 942 vertices (27% fewer)** and **1,986 to 1,488 triangles (25% fewer)**. Simplified the face, hair, and clothing meshes while keeping the detail around the hands and elbows and the motion of the coat tails.
+- Rounded both knees so the trousers keep more volume as the legs bend. Adjusted the soles to sit closer to the floor in grounded stances.
+- Added **Vergil portrait & name**, on by default. The portrait and localized fight name are applied in memory as a temporary save-safety workaround. They stay active for the whole session, including when you switch character looks. Turn the setting off and restart Eclipse to restore the default presentation or use another mod's portrait and name.
+- Added a one-time cleanup for campaign saves marked by older versions of the mod. Open each affected save once with the updated mod enabled to clear the old saved portrait and name.
+- Vergil's selected theme starts during the fight intro, carries across rounds, and loops when it ends. **Random every fight** keeps the same theme for that match.
+- Fight music reacts to setting changes when combat resumes. If custom playback fails, the mod retries and restores the game's soundtrack, including DE128's Special Edition music when enabled.
+
 ## 1.0.2
 
 - Reduced the model from **2,715 to 1,986 triangles (27%)** and **1,680 to 1,287 vertices (23%)**. Kept the face, hair, and animated coat tails.

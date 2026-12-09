@@ -172,7 +172,7 @@ local ATK_GRUNT_COOLDOWN_FRAMES = 22
 local JMP_GRUNT_COOLDOWN_FRAMES = 28
 local HIT_GRUNT_COOLDOWN_FRAMES = 24
 
-local next_fight, active_fight, next_music_slot
+local next_fight, active_fight
 local fight_counter, frame_now = 0, 0
 local voice_rng
 local round_active, round_result_spoken = false, false
@@ -263,11 +263,9 @@ end
 
 sf2.battles.on_prepare(function(fight)
     if fight.preview then return end
-    next_fight, next_music_slot = nil, nil
-    if not fight.tutorial and character.is_selected() then
-        next_fight = fight.id
-        next_music_slot = music.category(fight)
-    end
+    local custom_audio = not fight.tutorial and character.is_selected()
+    next_fight = custom_audio and fight.id or nil
+    music.prepare(custom_audio and music.category(fight) or nil)
 end)
 
 sf2.battles.register {
@@ -285,8 +283,7 @@ sf2.battles.register {
                 on_fight_begin = function()
                     stop_active_sound()
                     active_fight, next_fight = character.is_selected() and next_fight or nil, nil
-                    music.start(active_fight and next_music_slot)
-                    next_music_slot = nil
+                    if active_fight then music.start() else music.stop() end
                     frame_now = 0
                     round_active = false
                     round_result_spoken = false
@@ -298,6 +295,7 @@ sf2.battles.register {
                 end,
 
                 on_round_begin = function()
+                    if active_fight then music.start() end
                     stop_active_sound()
                     subtitles.hide()
                     round_active = active_fight ~= nil
