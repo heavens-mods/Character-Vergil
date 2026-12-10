@@ -31,7 +31,10 @@
     "Leg rig uses 60-unit thighs, 60-unit shins and 11-unit hip offsets to follow native kicks.",
     "Rounded glove silhouettes and adjusted left wrist rest roll to remove a snap in the unarmed stance.",
     "Collapsed internal mesh edges across stock poses, preserving elbow detail and the hand and leg topology. Adjusted the visible soles to meet the native foot contour more closely.",
-    "Added support vertices around both knees and softly blended the thigh and shin skin weights to round the bend."
+    "Added support vertices around both knees and softly blended the thigh and shin skin weights to round the bend.",
+    "Refined six small silhouette areas around the cuffs, forearm, waist and coat. Closed the pants seam visible in an extended high kick.",
+    "Consolidated small faces across the torso, sleeves, head, legs and hands. Existing skin bindings and supports for flexion, seams and coat movement were retained. Silhouette coverage checked across every frame of seven stock clips.",
+    "Rebuilt the internal torso with two capsules on visual-only guides and retained the coat, collar, cuffs and exposed seams. Compared silhouette coverage across 237 frames."
   ],
   "repaired_vertices": 0,
   "warrior": "character.vergil:warriors/authored_character",
@@ -196,68 +199,68 @@
     {
       "name": "VergilCoat",
       "source_vertices": 2920,
-      "vertices": 189,
-      "triangles": 345,
+      "vertices": 159,
+      "triangles": 291,
       "specks_removed": 0
     },
     {
       "name": "VergilVestGloves",
       "source_vertices": 1293,
-      "vertices": 73,
-      "triangles": 95,
+      "vertices": 36,
+      "triangles": 31,
       "specks_removed": 0
     },
     {
       "name": "VergilCoatTatters",
       "source_vertices": 327,
-      "vertices": 66,
-      "triangles": 80,
+      "vertices": 57,
+      "triangles": 65,
       "specks_removed": 0
     },
     {
       "name": "VergilPants",
       "source_vertices": 2390,
-      "vertices": 129,
-      "triangles": 180,
+      "vertices": 117,
+      "triangles": 161,
       "specks_removed": 0
     },
     {
       "name": "VergilFace",
       "source_vertices": 2668,
-      "vertices": 149,
-      "triangles": 272,
+      "vertices": 107,
+      "triangles": 196,
       "specks_removed": 11
     },
     {
       "name": "VergilBodySkin",
       "source_vertices": 856,
-      "vertices": 25,
-      "triangles": 35,
+      "vertices": 16,
+      "triangles": 19,
       "specks_removed": 0
     },
     {
       "name": "VergilHair",
       "source_vertices": 5866,
-      "vertices": 138,
-      "triangles": 225,
+      "vertices": 105,
+      "triangles": 165,
       "specks_removed": 0
     },
     {
       "name": "VergilBoots",
       "source_vertices": 4466,
-      "vertices": 91,
-      "triangles": 100,
+      "vertices": 80,
+      "triangles": 89,
       "specks_removed": 0
     },
     {
       "name": "VergilGrip",
       "source_vertices": 0,
-      "vertices": 82,
-      "triangles": 156,
+      "vertices": 73,
+      "triangles": 138,
       "specks_removed": 0
     }
   ],
-  "max_vertices": 942,
+  "max_vertices": 754,
   "rig_sha256": "fef4d62f378c6eeb75ddea05a58899719ffa6b9f7fe4b46430c74e6ba1324dc0",
   "combat": "core unarmed defaults",
   "renderer": "planar weighted side-view silhouette on a proportioned visual rig",
@@ -266,5 +269,9 @@
     "Textures and materials are not imported. Clip attack timing is not inferred.",
     "Extra bones follow mapped ancestors; they have no independent animation.",
     "Core collision proportions remain unchanged. Non-humanoid locomotion is not inferred."
-  ]
+  ],
+  "visual_capsules": {
+    "torso": 2,
+    "anchor_vertices": 4
+  }
 }

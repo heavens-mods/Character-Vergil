@@ -10,7 +10,7 @@ Play as Vergil from *Devil May Cry 5* in Project Eclipse. The Son of Sparda brin
 
 ![Vergil 1.0.3 in an unarmed stance, a katana slash, and a high kick](https://raw.githubusercontent.com/heavens-mods/Character-Vergil/main/docs/media/vergil-model-preview.png)
 
-**Version 1.0.3** reduces the model to **942 vertices and 1,488 triangles**, with rounder knee bends and soles that sit closer to the floor. Vergil’s fight themes start during the intro and loop through long matches. [Full changelog](https://github.com/heavens-mods/Character-Vergil/blob/main/CHANGELOG.md)
+**Version 1.0.3** cuts the model down to **754 vertices, 1,155 triangles, and two internal torso capsules**. That is **41% fewer vertices and 42% fewer triangles** than the previous release, 1.0.2. The update smooths the silhouettes around the wrists, waist, and knees, keeps the split coat tails animated, and improves the boot fit in grounded stances. It also brings the save-safe portrait setting and fight music that starts during the intro and loops through the match. [Full changelog](https://github.com/heavens-mods/Character-Vergil/blob/main/CHANGELOG.md)
 
 ## Install or update
 
